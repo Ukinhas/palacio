@@ -37,57 +37,76 @@ button:disabled{opacity:.6;cursor:default}
 .e1{width:440px;left:-190px;bottom:-150px}
 .e2{width:250px;left:150px;bottom:-140px;animation-direction:reverse;animation-duration:91s}
 .e3{width:520px;right:-240px;top:-170px}
-/* Durante a transmissão nada se mexe, para o computador cuidar só do vídeo */
-body:has(.ao-vivo) .eng{animation-play-state:paused}
-
-/* Quem transmite */
-#host{position:relative;max-width:1032px;margin:0 auto;padding:20px 16px 48px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;margin-bottom:18px}
+/* Peças comuns */
 .marca{display:flex;align-items:center;gap:12px}
 .marca svg{width:46px;height:46px;flex:none}
-.top h1{font-size:36px;line-height:1.1;background:var(--prata);-webkit-background-clip:text;background-clip:text;color:transparent}
-#plateia{font-weight:700;color:var(--gas);text-align:right}
+h1{font-size:36px;line-height:1.1;background:var(--prata);-webkit-background-clip:text;background-clip:text;color:transparent}
+input[type=text],select{font:inherit;color:var(--ink);height:48px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--deep)}
 .moldura{position:relative}
-.canto{position:absolute;width:46px;height:46px;z-index:2;filter:drop-shadow(0 2px 4px #0009)}
+.canto{position:absolute;width:46px;height:46px;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 4px #0009)}
 .c1{left:-13px;top:-13px}.c2{right:-13px;top:-13px}.c3{left:-13px;bottom:-13px}.c4{right:-13px;bottom:-13px}
-.poste{display:none;position:absolute;bottom:0;width:74px;height:430px}
-.p1{right:calc(100% + 14px)}.p2{left:calc(100% + 14px)}
-@media(min-width:1210px){.poste{display:block}}
-.palco{position:relative;aspect-ratio:16/9;min-height:430px;max-height:68vh;width:100%;overflow:hidden;border:10px solid transparent;border-radius:6px;background:linear-gradient(#0c0f1c,#0c0f1c) padding-box,var(--metal) border-box;box-shadow:0 0 0 1px #0c0f1c,0 18px 60px #0009}
-.palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.palco.ao-vivo .cena{display:none}
+@media(max-width:640px){.c1,.c3{left:-9px}.c2,.c4{right:-9px}}
+.palco{position:relative;width:100%;overflow:hidden;border:10px solid transparent;border-radius:6px;background:linear-gradient(#0c0f1c,#0c0f1c) padding-box,var(--metal) border-box;box-shadow:0 0 0 1px #0c0f1c,0 18px 60px #0009}
 .cena{position:absolute;inset:0;width:100%;height:100%}
 .cena .dirigivel{transform:translateX(860px);animation:voa 50s ease-in-out -15s infinite alternate}
 .cena .fluido{animation:brilha 5s ease-in-out infinite}
-.convite{position:relative;text-align:center;padding:clamp(20px,3.4vw,38px) 20px;max-width:580px;margin:0 auto}
-.convite h2{font-size:clamp(32px,5vw,50px);line-height:1.05;text-wrap:balance;text-shadow:0 2px 18px #0c0f1ccc}
-.convite p{margin:10px 0 18px;text-shadow:0 1px 8px #0c0f1c}
-.convite button{font-size:19px;min-height:54px;padding:0 28px}
 .aviso{margin-top:22px;padding:14px 16px;border-radius:4px;background:#232a44;border:1px solid var(--line)}
-.link{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-top:24px}
-.link input{font:inherit;width:100%;height:48px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--deep);color:var(--ink);text-overflow:ellipsis}
-.ajustes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
-fieldset{border:0;margin:0;padding:0}
-legend{padding:0;margin-bottom:10px;font-weight:700}
-.opcoes{display:flex;gap:8px}
-.opcoes label{position:relative;flex:1;display:grid;place-items:center;text-align:center;min-height:48px;padding:6px 10px;border-radius:4px;border:1px solid var(--line);background:#1d2338;cursor:pointer;line-height:1.2}
-.opcoes input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.opcoes label:has(:checked){background:var(--prata);border-color:#f6f9fc;color:#1a2036;font-weight:700}
-.opcoes label:has(:focus-visible){outline:3px solid var(--gas);outline-offset:3px}
-.dica{margin-top:10px;font-size:16px;color:var(--soft)}
-@media(max-width:640px){.ajustes{grid-template-columns:minmax(0,1fr)}.link{grid-template-columns:1fr 1fr}.link input{grid-column:1/-1}.c1,.c3{left:-9px}.c2,.c4{right:-9px}}
+/* Com vídeo na tela nada mais se mexe, para o computador cuidar só da transmissão */
+.ao-vivo .eng,.ao-vivo .cena *{animation-play-state:paused!important}
 
-/* Quem assiste */
-#sala{position:fixed;inset:0;background:#000}
-#sala video{width:100%;height:100%;object-fit:contain;display:block}
-#recado{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:max(48px,13vh) 24px 24px;text-align:center;background:var(--bg);overflow:hidden}
-#recado>:not(.cena){position:relative}
-#recado h2{font-size:clamp(32px,5vw,48px);line-height:1.08;text-wrap:balance;text-shadow:0 2px 18px #0c0f1ccc}
-#recado p{max-width:46ch;text-shadow:0 1px 8px #0c0f1c}
-#recado button{margin-top:6px}
-.barra{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:40px 16px max(20px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000c);transition:opacity .25s}
-#sala.quieto{cursor:none}
-#sala.quieto .barra:not(:focus-within){opacity:0}
+/* Entrada */
+#entrada{max-width:1032px;margin:0 auto;padding:20px 16px 48px}
+#entrada .marca{min-height:56px;margin-bottom:18px}
+#entrada .palco{aspect-ratio:16/9;min-height:470px;max-height:74vh}
+.poste{display:none;position:absolute;bottom:0;width:74px;height:430px}
+.p1{right:calc(100% + 14px)}.p2{left:calc(100% + 14px)}
+@media(min-width:1210px){.poste{display:block}}
+.convite{position:relative;text-align:center;padding:clamp(18px,2.8vw,30px) 16px;max-width:600px;margin:0 auto}
+.convite h2,#vazio h2{font-size:clamp(32px,4.6vw,48px);line-height:1.05;text-wrap:balance;text-shadow:0 2px 18px #0c0f1ccc}
+.convite p{margin:8px 0 16px;text-wrap:balance;text-shadow:0 1px 8px #0c0f1c}
+.convite form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;max-width:440px;margin:0 auto;text-align:left}
+.convite label{grid-column:1/-1;font-weight:700;text-shadow:0 1px 8px #0c0f1c}
+.rodape{margin-top:20px;color:var(--soft)}
+.rodape a{color:var(--light)}
+
+/* Sala */
+#sala{display:flex;flex-direction:column;gap:16px;min-height:100vh;min-height:100dvh;max-width:1700px;margin:0 auto;padding:14px 24px 18px}
+.topo{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.topo h1{font-size:30px}
+#novidade{flex:1 1 160px;color:var(--gas);font-weight:700;text-align:right}
+#sala .moldura{flex:1 1 auto;display:flex;min-height:min(56vh,420px)}
+#sala .palco{flex:1}
+#vazio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(24px,7vh,70px) 20px;text-align:center}
+#vazio p{max-width:46ch;text-shadow:0 1px 8px #0c0f1c}
+.telas{position:absolute;inset:0;display:grid;gap:6px;padding:6px;background:#080a13;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(var(--col,1),minmax(0,1fr))}
+.tela{position:relative;overflow:hidden;margin:0;background:#000;border-radius:3px;cursor:pointer}
+.tela video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tela .espera{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;color:var(--soft)}
+.tela figcaption{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:2px 10px;border-radius:3px;background:#0c0f1cd9;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acoes{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;transition:opacity .2s}
+.acoes button{display:grid;place-items:center;width:44px;min-height:44px;padding:0;background:#0c0f1cd9}
+.acoes button.chama{background:var(--gas);border-color:var(--gas);color:#1a2036}
+.acoes svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acoes input{width:90px;accent-color:var(--light)}
+@media(hover:hover){.tela:not(:hover):not(:focus-within) .acoes:not(:has(.chama)){opacity:0}}
+.telas.focada{grid-template-columns:repeat(var(--resto),minmax(0,1fr));grid-template-rows:minmax(0,1fr) clamp(84px,20%,160px)}
+.telas.focada .foco{grid-column:1/-1;grid-row:1}
+.telas.focada .tela:not(.foco) :is(input,.cheia){display:none}
+.tela:fullscreen{border-radius:0}
+.gente{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.gente li{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:#1d2338}
+.gente li.vago{border-style:dashed;background:transparent;color:var(--soft)}
+.gente b,.gente small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+.gente small{font-size:15px;color:var(--soft)}
+.gente .ativo small{color:var(--gas)}
+.medalha{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cor,#1d2338);border:3px solid #dfe6f0;font:700 20px "Bodoni Moda",Georgia,serif;color:#fff}
+.vago .medalha{border:2px dashed var(--line);background:none}
+.controles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.controles label{display:flex;align-items:center;gap:8px}
+#dica{flex:1 1 200px;color:var(--soft)}
+#sala .aviso{margin:0}
+@media(max-width:860px){#sala{padding:12px 14px 16px}.gente{gap:6px}.gente li{flex-direction:column;gap:4px;padding:8px 4px;text-align:center}.gente li>div{width:100%}.gente b{font-size:15px}.gente small{display:none}.ativo .medalha{border-color:var(--gas)}#novidade{flex-basis:100%;order:3;text-align:left;min-height:26px}.topo .marca{flex:1}}
+@media(max-width:520px){.acoes input{display:none}.topo{gap:8px 10px}.topo .marca{gap:7px}.controles>button{flex:1 1 100%}.controles label{flex:1 1 100%;justify-content:space-between}.topo .marca svg{width:30px;height:30px}.topo h1{font-size:23px}.topo button{padding:0 11px}}
 </style>
 </head>
 <body>
@@ -96,25 +115,24 @@ legend{padding:0;margin-bottom:10px;font-weight:700}
 <svg class="eng e2" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
 <svg class="eng e3" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
 
-<main id="host" hidden>
-  <div class="top">
-    <div class="marca">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#dfe6f0" d="M24 2l1.5 6c5 1 8 5 8.500 10H38V13l3-6 3 6v31H4V13l3-6 3 6v5h4c.5-5 3.500-9 8.500-10z"/><path fill="#1a2036" d="M20 44V32a4 4 0 0 1 8 0v12zM12 25h4v7h-4zm20 0h4v7h-4z"/></svg>
-      <h1>Palacio</h1>
-    </div>
-    <p id="plateia" role="status" hidden></p>
+<main id="entrada">
+  <div class="marca">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#dfe6f0" d="M24 2l1.5 6c5 1 8 5 8.500 10H38V13l3-6 3 6v31H4V13l3-6 3 6v5h4c.5-5 3.500-9 8.500-10z"/><path fill="#1a2036" d="M20 44V32a4 4 0 0 1 8 0v12zM12 25h4v7h-4zm20 0h4v7h-4z"/></svg>
+    <h1>Palacio</h1>
   </div>
-
   <div class="moldura">
     <svg class="poste p1" viewBox="0 0 74 430" aria-hidden="true"></svg>
     <svg class="poste p2" viewBox="0 0 74 430" aria-hidden="true"></svg>
-    <div class="palco" id="palco">
+    <div class="palco">
       <svg class="cena" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-      <video id="previa" muted autoplay playsinline hidden></video>
-      <div class="convite" id="convite">
-        <h2>Abra as portas do palácio</h2>
-        <p>Mostre sua tela e mande o convite. Quem recebe só precisa abrir.</p>
-        <button class="main" id="iniciar">Transmitir minha tela</button>
+      <div class="convite">
+        <h2 id="titulo">Abra as portas do palácio</h2>
+        <p id="chamada">Crie uma sala para até 5 pessoas. Todo mundo pode mostrar a tela ao mesmo tempo.</p>
+        <form id="porta">
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" maxlength="20" autocomplete="nickname" required>
+          <button class="main" id="entrar">Criar sala</button>
+        </form>
       </div>
     </div>
     <svg class="canto c1" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
@@ -122,46 +140,40 @@ legend{padding:0;margin-bottom:10px;font-weight:700}
     <svg class="canto c3" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
     <svg class="canto c4" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
   </div>
-
-  <div class="link" id="linha" hidden>
-    <input id="link" readonly aria-label="Link do convite">
-    <button class="main" id="copiar">Copiar link</button>
-    <button class="stop" id="parar">Parar</button>
-  </div>
   <p class="aviso" id="aviso" role="alert" hidden></p>
-
-  <div class="ajustes">
-    <fieldset>
-      <legend>O que vai passar</legend>
-      <div class="opcoes">
-        <label><input type="radio" name="modo" value="motion" checked>Jogo ou vídeo</label>
-        <label><input type="radio" name="modo" value="detail">Texto ou código</label>
-      </div>
-      <p class="dica" id="dicaModo"></p>
-    </fieldset>
-    <fieldset>
-      <legend>Qualidade</legend>
-      <div class="opcoes">
-        <label><input type="radio" name="mbps" value="2">Leve</label>
-        <label><input type="radio" name="mbps" value="4" checked>Boa</label>
-        <label><input type="radio" name="mbps" value="8">Alta</label>
-      </div>
-      <p class="dica" id="dicaMbps"></p>
-    </fieldset>
-  </div>
+  <p class="rodape" id="outra" hidden>Não era esta sala? <a href="./">Criar uma nova</a></p>
 </main>
 
 <main id="sala" hidden>
-  <video id="tela" muted autoplay playsinline></video>
-  <div class="barra" id="barra" hidden>
-    <button class="main" id="som">Ativar som</button>
-    <button id="cheia">Tela cheia</button>
+  <div class="topo">
+    <div class="marca">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#dfe6f0" d="M24 2l1.5 6c5 1 8 5 8.500 10H38V13l3-6 3 6v31H4V13l3-6 3 6v5h4c.5-5 3.500-9 8.500-10z"/><path fill="#1a2036" d="M20 44V32a4 4 0 0 1 8 0v12zM12 25h4v7h-4zm20 0h4v7h-4z"/></svg>
+      <h1>Palacio</h1>
+    </div>
+    <p id="novidade" role="status"></p>
+    <button class="main" id="copiar">Copiar convite</button>
+    <button id="sair">Sair</button>
   </div>
-  <div id="recado" role="status">
-    <svg class="cena" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-    <h2 id="rTitulo">Entrando no palácio…</h2>
-    <p id="rTexto"></p>
-    <button class="main" id="rBotao" hidden></button>
+  <div class="moldura">
+    <div class="palco" id="palco">
+      <div id="vazio">
+        <h2>Ninguém está mostrando a tela</h2>
+        <p id="vazioTexto">Mande o convite para os amigos ou comece você mesmo.</p>
+      </div>
+      <div class="telas" id="telas" hidden></div>
+    </div>
+    <svg class="canto c1" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <svg class="canto c2" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <svg class="canto c3" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <svg class="canto c4" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  </div>
+  <p class="aviso" id="avisoSala" role="alert" hidden></p>
+  <ul class="gente" id="gente" aria-label="Pessoas na sala"></ul>
+  <div class="controles">
+    <button class="main" id="mostrar">Mostrar minha tela</button>
+    <label>Passando <select id="modo"><option value="motion">Jogo ou vídeo</option><option value="detail">Texto ou código</option></select></label>
+    <label>Qualidade <select id="mbps"><option value="2">Leve</option><option value="3" selected>Boa</option><option value="6">Alta</option></select></label>
+    <p id="dica"></p>
   </div>
 </main>
 
@@ -242,7 +254,7 @@ legend{padding:0;margin-bottom:10px;font-weight:700}
       <linearGradient id="rio" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#b4c0d3"/><stop offset="1" stop-color="#77839d"/></linearGradient>
       <radialGradient id="halo"><stop stop-color="#e8f3ff" stop-opacity=".55"/><stop offset="1" stop-color="#e8f3ff" stop-opacity="0"/></radialGradient></defs>
       <path fill="url(#ceu)" d="M0 0h1200v600H0z"/><g fill="#fff" opacity=".7">${estrelas}</g>
-      <circle cx="905" cy="130" r="150" fill="url(#halo)"/><circle cx="905" cy="130" r="50" fill="#eef4fb"/><path fill="#d5deea" d="M884 108a13 13 0 1 0 1 0zM921 141a9 9 0 1 0 1 0zM917 99a6 6 0 1 0 1 0z"/>
+      <g transform="translate(95 -16)"><circle cx="905" cy="130" r="150" fill="url(#halo)"/><circle cx="905" cy="130" r="50" fill="#eef4fb"/><path fill="#d5deea" d="M884 108a13 13 0 1 0 1 0zM921 141a9 9 0 1 0 1 0zM917 99a6 6 0 1 0 1 0z"/></g>
       ${dirigivel}
       <g opacity=".55">${fila(-20, 1210, 380, 470, '#7480a6', '#65719a', 0)}</g>
       <ellipse cx="600" cy="480" rx="430" ry="190" fill="url(#halo)"/>${p}
@@ -250,14 +262,14 @@ legend{padding:0;margin-bottom:10px;font-weight:700}
       <path fill="#1d2338" d="M0 540h1200v14H0z"/><path fill="url(#rio)" d="M0 554h1200v46H0z"/>
       <g class="fluido" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M60 570h150M300 584h90M520 568h170M760 586h120M940 572h190M430 592h60M1040 592h80"/></g>`;
   }
-  // Só uma das duas cenas aparece: a de quem transmite ou a de quem assiste.
-  document.querySelector(new URLSearchParams(location.search).get('sala') ? '#recado .cena' : '#palco .cena').innerHTML = cidade();
+  document.querySelector('.cena').innerHTML = cidade();
 }
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
 <script>
 {
+  const MAX = 5;                    // pessoas por sala, contando você
   // Opcional: seus próprios servidores STUN/TURN. Vazio = usa os padrões do PeerJS.
   // Ex.: [{ urls: 'turn:meu.servidor:3478', username: 'u', credential: 's' }]
   const ICE_SERVERS = [];
@@ -265,363 +277,516 @@ legend{padding:0;margin-bottom:10px;font-weight:700}
   if (ICE_SERVERS.length) PEER_OPTIONS.config = { iceServers: ICE_SERVERS };
 
   const $ = id => document.getElementById(id);
-  const sala = new URLSearchParams(location.search).get('sala');
+  const CORES = ['#7a3b52', '#3f5f9e', '#2f7a72', '#8a6a2c', '#6a4b96'];
+  const podeMostrar = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+  const sortear = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+  const limpo = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, 20) || 'Visitante';
+  const guardar = { ler: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, por: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
-  if (sala) assistir(sala); else transmitir();
+  /*
+   * Não existe dono da sala. Ela tem MAX lugares, e cada lugar é um ID fixo no servidor do PeerJS.
+   * Quem chega ocupa o primeiro lugar livre e liga para os outros. Todos ficam conectados entre si,
+   * então a sala continua mesmo se quem a criou sair.
+   */
+  let sala = (new URLSearchParams(location.search).get('sala') || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
+  let nome = '', sessao = '', eu = null, vez = 0, pulso = 0, religar = 0, minhaTela = null, foco = 0;
+  const gente = new Map();          // lugar -> pessoa conectada
+  const linhas = new Map();         // lugar -> conexões de dados abertas
+  const esperas = new Map();        // lugar -> prazo da ligação em andamento
+  const adiantadas = new Map();     // lugar -> tela que chegou antes da apresentação
+  const quadros = new Map();        // lugar -> elemento da tela na página
 
-  /* ---------- Quem transmite ---------- */
-  function transmitir() {
-    $('host').hidden = false;
-    const plateia = new Map();      // id do peer -> { conn, call, visto }
-    let peer = null, stream = null, pulso = 0, religar = 0;
+  const idDe = n => `palacio-${sala}-${n}`;
+  const lugarDe = id => { const n = +String(id).replace(`palacio-${sala}-`, ''); return n >= 1 && n <= MAX && n !== (eu && eu.lugar) ? n : 0; };
 
-    const escolha = nome => document.querySelector(`[name=${nome}]:checked`).value;
-    const avisar = txt => { $('aviso').textContent = txt || ''; $('aviso').hidden = !txt; };
+  /* ---------- Entrar e sair ---------- */
+  function ocupar(n) {
+    return new Promise((ok, erro) => {
+      const p = new Peer(idDe(n), PEER_OPTIONS);
+      let pronto = false;
+      const falha = m => { if (pronto) return; pronto = true; clearTimeout(t); p.destroy(); erro(m); };
+      const t = setTimeout(() => falha('rede'), 12000);
+      p.on('open', () => { if (pronto) return; pronto = true; clearTimeout(t); ok(p); });
+      p.on('error', e => falha(e.type === 'unavailable-id' ? 'ocupado' : e.type === 'browser-incompatible' ? 'navegador' : 'rede'));
+    });
+  }
 
-    function atualizar() {
-      const n = plateia.size, mbps = +escolha('mbps');
-      $('plateia').textContent = n ? `${n} assistindo` : 'Ninguém na sala ainda';
-      $('dicaModo').textContent = escolha('modo') === 'motion'
-        ? 'Prioriza o movimento fluido.' : 'Prioriza a nitidez das letras.';
-      $('dicaMbps').textContent = n
-        ? `Até ${n * mbps} Mbps do seu upload agora (${mbps} por pessoa).`
-        : `Até ${mbps} Mbps do seu upload por pessoa.`;
-    }
-
-    // Aplica modo e qualidade em quem já está assistindo, sem reconectar.
-    function ajustar(call) {
-      const pc = call && call.peerConnection;
-      if (!pc) return;
-      for (const s of pc.getSenders()) {
-        if (!s.track) continue;
-        const p = s.getParameters();
-        if (!p.encodings || !p.encodings.length) continue;
-        if (s.track.kind === 'video') {
-          p.encodings[0].maxBitrate = +escolha('mbps') * 1e6;
-          p.degradationPreference = escolha('modo') === 'motion' ? 'maintain-framerate' : 'maintain-resolution';
-        } else p.encodings[0].maxBitrate = 128000;
-        s.setParameters(p).catch(() => {});
-      }
-    }
-
-    const soltar = s => s.getTracks().forEach(t => t.stop());
-
-    // Depois de uma queda de internet o navegador pode deixar a imagem pequena para sempre.
-    // Se ela continua reduzida, reaplica o modo, o que faz o vídeo voltar ao tamanho cheio.
-    async function vigiar(v) {
-      const pc = v.call.peerConnection, cheia = $('previa').videoWidth;
-      if (!pc || !cheia) return;
-      let largura = 0, cpu = false;
-      (await pc.getStats()).forEach(r => {
-        if (r.type === 'outbound-rtp' && r.kind === 'video') {
-          largura = r.frameWidth || 0;
-          cpu = r.qualityLimitationReason === 'cpu';
-        }
-      });
-      if (!largura || cpu) return;
-      if (largura >= cheia * .6) { v.baixo = 0; v.folga = Math.max(2, v.folga - .1); return; }
-      if (++v.baixo < v.folga) return;
-      v.baixo = 0;
-      v.folga = Math.min(12, v.folga * 2);      // se não adiantar, insiste cada vez menos
-      const t = v.copia.getVideoTracks()[0], modo = escolha('modo');
-      t.contentHint = modo === 'motion' ? 'detail' : 'motion';
-      setTimeout(() => { t.contentHint = escolha('modo'); }, 300);
-    }
-
-    function sair(id, conn) {
-      const v = plateia.get(id);
-      if (!v || (conn && v.conn !== conn)) return;
-      plateia.delete(id);
-      soltar(v.copia);
-      try { v.call && v.call.close(); } catch {}
-      try { v.conn.close(); } catch {}
-      atualizar();
-    }
-
-    function entrar(conn) {
-      conn.on('open', () => {
-        if (!stream) return conn.close();
-        // Cada pessoa recebe uma cópia da captura: internet ruim de um não piora a imagem dos outros.
-        const copia = stream.clone();
-        copia.getVideoTracks()[0].contentHint = escolha('modo');
-        const call = peer.call(conn.peer, copia);
-        if (!call) { soltar(copia); return conn.close(); }
-        const pc = call.peerConnection;
-        const original = pc.setRemoteDescription.bind(pc);
-        pc.setRemoteDescription = d => original(preparar(d));
-        pc.addEventListener('connectionstatechange', () => {
-          if (pc.connectionState === 'connected') ajustar(call);
-          if (pc.connectionState === 'failed') sair(conn.peer, conn);
-        });
-        call.on('error', () => sair(conn.peer, conn));
-        plateia.set(conn.peer, { conn, call, copia, visto: Date.now(), baixo: 0, folga: 2 });
-        atualizar();
-      });
-      conn.on('data', () => { const v = plateia.get(conn.peer); if (v) v.visto = Date.now(); });
-      conn.on('close', () => sair(conn.peer, conn));
-      conn.on('error', () => sair(conn.peer, conn));
-    }
-
-    // Ajusta a resposta de quem assiste antes de aplicá-la aqui:
-    // - estéreo, porque por padrão o navegador manda o áudio em mono;
-    // - banda inicial maior, porque o padrão (~300 kbps) encolhe a imagem e ela pode não voltar ao tamanho normal.
-    function preparar(d) {
-      if (!d || !d.sdp) return d;
-      const inicio = Math.min(3000, escolha('mbps') * 650);
-      const linhas = d.sdp.split('\r\n'), saida = [];
-      for (const l of linhas) {
-        const m = l.match(/^a=rtpmap:(\d+) (opus|VP8|VP9|H264|AV1)\//i);
-        const f = l.match(/^a=fmtp:(\d+) /);
-        const codec = f && (d.sdp.match(new RegExp(`a=rtpmap:${f[1]} (\\w+)/`)) || [])[1];
-        if (m) {
-          saida.push(l);
-          const extra = m[2].toLowerCase() === 'opus' ? 'stereo=1' : `x-google-start-bitrate=${inicio}`;
-          if (!d.sdp.includes(`a=fmtp:${m[1]} `)) saida.push(`a=fmtp:${m[1]} ${extra}`);
-        } else if (codec && /^opus$/i.test(codec)) saida.push(/[; ]stereo=/.test(l) ? l : l + ';stereo=1');
-        else if (codec && /^(VP8|VP9|H264|AV1)$/i.test(codec)) saida.push(`${l};x-google-start-bitrate=${inicio}`);
-        else saida.push(l);
-      }
-      return { type: d.type, sdp: saida.join('\r\n') };
-    }
-
-    async function iniciar() {
-      avisar('');
-      if (!window.Peer) return avisar('Não consegui carregar a página inteira. Verifique a internet e recarregue.');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia)
-        return avisar('Este navegador não consegue transmitir a tela. Use Chrome, Edge ou Firefox no computador. No celular dá para assistir.');
-      $('iniciar').disabled = true;
-      try {
-        stream = await navigator.mediaDevices.getDisplayMedia({
-          video: { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
-          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-          systemAudio: 'include', surfaceSwitching: 'include', selfBrowserSurface: 'exclude'
-        });
-      } catch (e) {
-        $('iniciar').disabled = false;
-        return avisar(e.name === 'NotAllowedError'
-          ? 'A captura foi cancelada ou bloqueada. Clique de novo e escolha uma tela. No Mac, libere a gravação de tela para o navegador nos Ajustes do Sistema.'
-          : 'Não consegui capturar a tela. Tente escolher outra janela ou reiniciar o navegador.');
-      }
-      const video = stream.getVideoTracks()[0];
-      video.contentHint = escolha('modo');
-      video.addEventListener('ended', () => parar());
-      $('previa').srcObject = stream;
-      $('previa').hidden = false;
-      $('convite').hidden = true;
-      $('palco').classList.add('ao-vivo');
-      $('plateia').hidden = false;
-      $('plateia').textContent = 'Abrindo a sala…';
-      if (!stream.getAudioTracks().length)
-        avisar('Transmitindo sem som. Para ter áudio, pare e comece de novo marcando a opção de compartilhar áudio na janela de captura.');
-      abrirSala();
-    }
-
-    function abrirSala() {
-      const p = peer = new Peer(crypto.randomUUID(), PEER_OPTIONS);
-      p.on('open', id => {
-        religar = 0;
-        $('link').value = `${location.origin}${location.pathname}?sala=${id}`;
-        $('linha').hidden = false;
-        atualizar();
-        clearInterval(pulso);
-        pulso = setInterval(() => {
-          for (const [id, v] of plateia) {
-            if (Date.now() - v.visto > 25000) sair(id);
-            else { try { v.conn.send('oi'); } catch {} vigiar(v).catch(() => {}); }
-          }
-        }, 5000);
-      });
-      p.on('connection', entrar);
-      // Perdeu só o servidor que apresenta os navegadores: quem assiste continua, e a sala tenta voltar.
-      p.on('disconnected', () => {
-        if (p !== peer || p.destroyed) return;
-        setTimeout(() => { if (p === peer && !p.destroyed && p.disconnected) p.reconnect(); },
-          Math.min(30000, 1000 * 2 ** religar++));
-      });
-      p.on('error', e => {
-        if (p !== peer || e.type === 'peer-unavailable' || e.type === 'webrtc') return;
-        if (p.destroyed || !$('link').value) {
-          parar();
-          avisar(e.type === 'browser-incompatible'
-            ? 'Este navegador não tem suporte a WebRTC. Use Chrome, Edge ou Firefox atualizado.'
-            : 'Não consegui abrir a sala. Verifique a internet e tente de novo.');
-        }
-      });
-    }
-
-    function parar() {
-      if (!stream) return;
-      stream.getTracks().forEach(t => t.stop());
-      stream = null;
+  async function conectar() {
+    const v = ++vez;
+    sessao = sortear(12);
+    for (let volta = 0; volta < MAX * 2; volta++) {       // duas rodadas: alguém pode estar saindo agora
+      const n = volta % MAX + 1;
+      let p;
+      if (volta === MAX) await new Promise(f => setTimeout(f, 2000));
+      try { p = await ocupar(n); } catch (m) { if (m === 'ocupado') continue; throw m; }
+      if (v !== vez) { p.destroy(); return; }
+      eu = { lugar: n, peer: p };
+      religar = 0;
+      ouvir(p);
+      for (let k = 1; k <= MAX; k++) if (k !== n) discar(k);
       clearInterval(pulso);
-      for (const v of plateia.values()) { soltar(v.copia); try { v.conn.send('fim'); } catch {} }
-      plateia.clear();
-      const velho = peer; peer = null;
-      setTimeout(() => velho && velho.destroy(), 500);   // dá tempo do "fim" chegar
-      $('previa').srcObject = null;
-      $('previa').hidden = $('linha').hidden = $('plateia').hidden = true;
-      $('convite').hidden = false;
-      $('palco').classList.remove('ao-vivo');
-      $('link').value = '';
-      $('iniciar').disabled = false;
-      avisar('');
-      atualizar();
+      pulso = setInterval(bater, 5000);
+      return;
     }
-
-    $('iniciar').onclick = iniciar;
-    $('parar').onclick = parar;
-    $('link').onfocus = e => e.target.select();
-    $('copiar').onclick = async () => {
-      try { await navigator.clipboard.writeText($('link').value); }
-      catch { $('link').select(); document.execCommand('copy'); }
-      $('copiar').textContent = 'Copiado';
-      setTimeout(() => $('copiar').textContent = 'Copiar link', 1800);
-    };
-    document.querySelectorAll('[name=modo],[name=mbps]').forEach(i => i.onchange = () => {
-      if (stream) stream.getVideoTracks()[0].contentHint = escolha('modo');
-      for (const v of plateia.values()) {
-        v.copia.getVideoTracks()[0].contentHint = escolha('modo');
-        ajustar(v.call);
-      }
-      atualizar();
-    });
-    addEventListener('beforeunload', e => { if (stream) e.preventDefault(); });
-    addEventListener('pagehide', () => {
-      for (const v of plateia.values()) try { v.conn.send('fim'); } catch {}
-      if (peer) peer.destroy();
-    });
-    atualizar();
+    throw 'cheia';
   }
 
-  /* ---------- Quem assiste ---------- */
-  function assistir(id) {
-    $('sala').hidden = false;
-    const tela = $('tela'), ESPERAS = [1000, 2000, 4000, 8000, 15000];
-    let peer = null, tentativa = 0, jaViu = false, acabou = false, prazo = 0, queda = 0, espera = 0;
+  const MOTIVOS = {
+    cheia: `A sala está cheia: já tem ${MAX} pessoas. Se alguém acabou de sair, espere um minuto e tente de novo.`,
+    navegador: 'Este navegador não tem suporte a WebRTC. Use Chrome, Edge, Firefox ou Safari atualizado.',
+    rede: 'Não consegui chegar à sala. Verifique a internet e tente de novo.'
+  };
+  const avisar = (id, txt) => { $(id).textContent = txt || ''; $(id).hidden = !txt; };
 
-    function recado(titulo, texto = '', botao = '', acao = null) {
-      $('recado').hidden = !titulo;
-      $('barra').hidden = !!titulo;
-      if (!titulo) return;
-      $('rTitulo').textContent = titulo;
-      $('rTexto').textContent = texto;
-      $('rBotao').hidden = !botao;
-      $('rBotao').textContent = botao;
-      $('rBotao').onclick = acao;
+  $('porta').onsubmit = async e => {
+    e.preventDefault();
+    if (!$('nome').value.trim()) return $('nome').focus();
+    if (!window.Peer) return avisar('aviso', 'A página não carregou inteira. Verifique a internet e recarregue.');
+    nome = limpo($('nome').value);
+    guardar.por('palacio-nome', nome);
+    avisar('aviso', '');
+    $('entrar').disabled = true;
+    $('entrar').textContent = 'Entrando…';
+    if (!sala) sala = sortear(10);
+    try {
+      await conectar();
+      history.replaceState(null, '', `?sala=${sala}`);
+      $('entrada').hidden = true;
+      $('sala').hidden = false;
+      $('palco').prepend(document.querySelector('.cena'));
+      novidade('');
+      pintar();
+    } catch (m) { avisar('aviso', MOTIVOS[m] || MOTIVOS.rede); }
+    portaria();
+  };
+
+  function portaria() {
+    const convidado = new URLSearchParams(location.search).has('sala') && sala;
+    if (!convidado) sala = '';
+    $('titulo').textContent = convidado ? 'O palácio espera por você' : 'Abra as portas do palácio';
+    $('chamada').textContent = convidado ? 'Escolha seu nome para entrar. Lá dentro você assiste e também pode mostrar sua tela.'
+      : `Crie uma sala para até ${MAX} pessoas. Todo mundo pode mostrar a tela ao mesmo tempo.`;
+    $('entrar').textContent = convidado ? 'Entrar na sala' : 'Criar sala';
+    $('entrar').disabled = false;
+    $('outra').hidden = !convidado;
+  }
+
+  function desligar() {
+    vez++;
+    clearInterval(pulso);
+    for (const q of gente.values()) mandar(q, { t: 'tchau' });
+    const velho = eu && eu.peer;
+    eu = null;
+    for (const k of [...gente.keys()]) tirar(k, null, true);
+    esperas.forEach(clearTimeout); esperas.clear(); adiantadas.clear(); linhas.clear();
+    return velho;
+  }
+
+  function sair(motivo) {
+    pararTela();
+    const velho = desligar();
+    setTimeout(() => velho && velho.destroy(), 400);      // dá tempo do "tchau" chegar
+    $('sala').hidden = true;
+    $('entrada').hidden = false;
+    document.querySelector('#entrada .palco').prepend(document.querySelector('.cena'));
+    avisar('aviso', motivo);
+    avisar('avisoSala', '');
+    portaria();
+  }
+
+  // Perdeu o lugar (computador dormiu, internet caiu): entra de novo sem parar a própria tela.
+  async function reentrar() {
+    const velho = desligar();
+    if (velho) velho.destroy();
+    const v = vez;
+    pintar();
+    for (const ms of [500, 3000, 8000, 20000]) {
+      novidade('Reconectando…');
+      await new Promise(f => setTimeout(f, ms));
+      if (v !== vez) return;
+      try { await conectar(); novidade('De volta à sala'); return pintar(); }
+      catch (m) { if (eu) return; vez = v; if (m === 'cheia') break; }
     }
+    sair('A conexão com a sala caiu. Tente entrar de novo.');
+  }
 
-    function limpar() {
-      clearTimeout(prazo); clearTimeout(queda); clearTimeout(espera);
-      const velho = peer; peer = null;
-      if (velho) velho.destroy();
+  /* ---------- Conversa entre os navegadores ---------- */
+  function ouvir(p) {
+    const meu = f => (...a) => { if (eu && eu.peer === p) f(...a); };
+    p.on('connection', meu(c => { const k = lugarDe(c.peer); if (k) receber(k, c, false, 0); else c.close(); }));
+    p.on('call', meu(c => { const k = lugarDe(c.peer); if (k) atender(k, c); else c.close(); }));
+    p.on('open', meu(() => religar = 0));
+    // Perdeu só o servidor que apresenta os navegadores: quem está conectado continua.
+    p.on('disconnected', meu(() => {
+      if (p.destroyed) return;
+      setTimeout(meu(() => { if (!p.destroyed && p.disconnected) p.reconnect(); }), Math.min(30000, 1000 * 2 ** religar++));
+    }));
+    p.on('error', meu(e => {
+      if (e.type === 'peer-unavailable') {                // lugar vazio
+        const k = lugarDe((String(e.message).match(/palacio-\S+/) || [])[0]);
+        clearTimeout(esperas.get(k)); esperas.delete(k);
+      } else if (e.type === 'unavailable-id' || p.destroyed) reentrar();
+    }));
+  }
+
+  function discar(k, tentativa = 0) {
+    if (!eu || gente.has(k)) return;
+    const c = eu.peer.connect(idDe(k), { reliable: true, metadata: { nome } });
+    if (c) receber(k, c, true, tentativa);
+  }
+
+  function receber(k, c, liguei, tentativa) {
+    if (!linhas.has(k)) linhas.set(k, new Set());
+    clearTimeout(esperas.get(k));
+    esperas.set(k, setTimeout(() => {
+      esperas.delete(k);
+      if (gente.has(k)) return;
+      if (liguei && tentativa < 2) return discar(k, tentativa + 1);
+      const quem = !liguei && c.metadata && c.metadata.nome ? limpo(c.metadata.nome) : 'Alguém na sala';
+      avisar('avisoSala', `${quem} não conseguiu se conectar com você. A rede de um dos dois está bloqueando: tentem trocar entre Wi-Fi e dados móveis.`);
+    }, 15000));
+    c.on('open', () => {
+      if (!eu || !linhas.has(k)) return c.close();
+      linhas.get(k).add(c);
+      c.send({ t: 'oi', nome, sessao, tela: !!minhaTela });
+    });
+    c.on('data', m => { if (eu && m && typeof m === 'object') tratar(k, c, m); });
+    c.on('close', () => {
+      const abertas = linhas.get(k), q = gente.get(k);
+      if (abertas) abertas.delete(c);
+      if (!q || q.conn !== c) return;
+      const reserva = abertas && [...abertas].find(x => x.open);
+      if (reserva) q.conn = reserva; else caiu(k);
+    });
+    c.on('error', () => {});
+  }
+
+  const mandar = (q, m) => { try { if (q.conn.open) q.conn.send(m); } catch {} };
+
+  function tratar(k, c, m) {
+    let q = gente.get(k);
+    if (m.t === 'oi') {
+      if (q && q.sessao === m.sessao) return;             // os dois ligaram ao mesmo tempo
+      if (q) tirar(k, c);
+      clearTimeout(esperas.get(k)); esperas.delete(k);
+      q = { lugar: k, nome: limpo(m.nome), sessao: m.sessao, conn: c, tela: !!m.tela, visto: Date.now(), baixo: 0, folga: 2 };
+      gente.set(k, q);
+      if (adiantadas.has(k)) { Object.assign(q, adiantadas.get(k), { tela: true }); adiantadas.delete(k); }
+      avisar('avisoSala', '');
+      novidade(`${q.nome} entrou`);
+      if (minhaTela) mandarTela(q);
+      return pintar();
     }
-
-    function fim() {
-      acabou = true;
-      limpar();
-      tela.srcObject = null;
-      recado('A transmissão acabou', 'Quem estava transmitindo encerrou a sala.');
+    if (!q) return;
+    q.visto = Date.now();
+    if (m.t === 'tchau') { novidade(`${q.nome} saiu`); tirar(k); }
+    if (m.t === 'tela') {
+      q.tela = !!m.ativa;
+      if (!q.tela) largar(q);
+      else novidade(`${q.nome} está mostrando a tela`);
+      pintar();
     }
+  }
 
-    function falhou(motivo) {
-      if (acabou) return;
-      limpar();
-      if (motivo === 'sala' && !jaViu)
-        return recado('Esta sala não está aberta', 'A transmissão pode ter acabado, ou o link veio incompleto. Peça o link de novo.', 'Tentar de novo', recomecar);
-      if (tentativa >= ESPERAS.length)
-        return motivo === 'sala'
-          ? recado('A transmissão caiu', 'Quem estava transmitindo saiu da sala.', 'Tentar de novo', recomecar)
-          : recado('Não deu para conectar', 'Sua rede pode estar bloqueando a conexão. Troque entre Wi-Fi e dados móveis e tente de novo.', 'Tentar de novo', recomecar);
-      const ms = ESPERAS[tentativa++];
-      recado(jaViu ? 'Reconectando…' : 'Entrando no palácio…', `Tentativa ${tentativa} de ${ESPERAS.length}`);
-      espera = setTimeout(conectar, ms);
+  function tirar(k, manter = null, calado = false) {
+    const q = gente.get(k);
+    if (!q) return;
+    gente.delete(k);
+    soltarSaida(q);
+    largar(q);
+    const abertas = linhas.get(k) || new Set();
+    for (const c of [...abertas]) if (c !== manter) { abertas.delete(c); setTimeout(() => { try { c.close(); } catch {} }, calado ? 300 : 0); }
+    if (!calado) pintar();
+  }
+
+  function caiu(k) {
+    const q = gente.get(k);
+    if (q) novidade(`${q.nome} caiu`);
+    tirar(k);
+    if (eu && eu.lugar < k) setTimeout(() => discar(k), 1500);
+  }
+
+  function bater() {
+    for (const [k, q] of gente) {
+      if (Date.now() - q.visto > 25000) { caiu(k); continue; }
+      mandar(q, { t: 'pulso' });
+      if (q.saida) vigiar(q).catch(() => {});
     }
+  }
 
-    function recomecar() { tentativa = 0; acabou = false; recado('Entrando no palácio…'); conectar(); }
+  /* ---------- Receber telas ---------- */
+  function atender(k, call) {
+    call.answer();                                        // responde sem mandar câmera nem microfone
+    call.on('stream', s => {
+      const q = gente.get(k);
+      if (!q) return adiantadas.set(k, { entrada: call, stream: s });
+      if (q.entrada && q.entrada !== call) largar(q);
+      q.entrada = call; q.stream = s; q.tela = true;
+      pintar();
+    });
+    call.on('close', () => {
+      const q = gente.get(k);
+      if (q && q.entrada === call) { q.entrada = q.stream = null; pintar(); }
+    });
+    call.on('error', () => {});
+  }
+  function largar(q) {
+    const c = q.entrada;
+    q.entrada = q.stream = null;
+    if (c) try { c.close(); } catch {}
+  }
 
-    function conectar() {
-      limpar();
-      if (!window.Peer) return recado('A página não carregou inteira', 'Verifique a internet e recarregue.', 'Recarregar', () => location.reload());
-      const p = peer = new Peer(PEER_OPTIONS);
-      const atual = f => (...a) => { if (p === peer) f(...a); };   // ignora eventos de conexões antigas
-      prazo = setTimeout(atual(() => falhou('rede')), 20000);
-
-      p.on('open', atual(() => {
-        const conn = p.connect(id, { reliable: true });
-        conn.on('data', atual(m => { if (m === 'fim') fim(); else try { conn.send('oi'); } catch {} }));
-        conn.on('close', atual(() => falhou('rede')));
-      }));
-      p.on('call', atual(call => {
-        if (call.peer !== id) return call.close();
-        call.answer();                         // responde sem mandar câmera nem microfone
-        const pc = call.peerConnection;
-        pc.addEventListener('connectionstatechange', atual(() => {
-          clearTimeout(queda);
-          if (pc.connectionState === 'failed') falhou('rede');
-          if (pc.connectionState === 'disconnected') queda = setTimeout(atual(() => falhou('rede')), 8000);
-        }));
-        call.on('stream', atual(s => mostrar(s)));
-      }));
-      p.on('error', atual(e => {
-        if (e.type === 'browser-incompatible') {
-          acabou = true;
-          return recado('Navegador sem suporte', 'Abra o link no Chrome, Edge, Firefox ou Safari atualizado.');
-        }
-        if (e.type === 'peer-unavailable') return falhou('sala');
-        if (!tela.srcObject || p.destroyed) falhou('rede');
-      }));
-    }
-
-    function mostrar(s) {
-      if (tela.srcObject !== s) tela.srcObject = s;
-      const botoes = () => {
-        $('som').hidden = !s.getAudioTracks().length;
-        $('som').textContent = tela.muted ? 'Ativar som' : 'Tirar som';
-        $('som').classList.toggle('main', tela.muted);
-      };
-      botoes();
-      tela.play().then(botoes).catch(e => {
-        if (e.name === 'NotAllowedError')
-          recado('Tudo pronto', 'Seu navegador pede um toque para começar.', 'Assistir', () => { recado(''); tela.play(); });
+  /* ---------- Mostrar a própria tela ---------- */
+  async function mostrar() {
+    $('mostrar').disabled = true;
+    try {
+      minhaTela = await navigator.mediaDevices.getDisplayMedia({
+        video: { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
+        // restrictOwnAudio evita devolver para a sala o som das telas dos amigos
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, restrictOwnAudio: true },
+        systemAudio: 'include', surfaceSwitching: 'include', selfBrowserSurface: 'exclude'
       });
-      tela.onplaying = () => {
-        clearTimeout(prazo);
-        jaViu = true; tentativa = 0;
-        recado('');
-        acordar();
-      };
+    } catch (e) {
+      $('mostrar').disabled = false;
+      return avisar('avisoSala', e.name === 'NotAllowedError'
+        ? 'A captura foi cancelada ou bloqueada. Clique de novo e escolha uma tela. No Mac, libere a gravação de tela para o navegador nos Ajustes do Sistema.'
+        : 'Não consegui capturar a tela. Tente escolher outra janela ou reiniciar o navegador.');
     }
-
-    $('som').onclick = () => {
-      tela.muted = !tela.muted;
-      tela.play().catch(() => {});
-      $('som').textContent = tela.muted ? 'Ativar som' : 'Tirar som';
-      $('som').classList.toggle('main', tela.muted);
-    };
-    $('cheia').onclick = () => {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if ($('sala').requestFullscreen) $('sala').requestFullscreen().catch(() => {});
-      else if (tela.webkitEnterFullscreen) tela.webkitEnterFullscreen();   // iPhone
-    };
-    document.addEventListener('fullscreenchange', () =>
-      $('cheia').textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia');
-
-    // Esconde os botões quando ninguém mexe; o convite para ativar o som fica visível.
-    let sono = 0;
-    function acordar() {
-      $('sala').classList.remove('quieto');
-      clearTimeout(sono);
-      sono = setTimeout(() => {
-        const pedeSom = tela.muted && !$('som').hidden;
-        if ($('recado').hidden && !pedeSom) $('sala').classList.add('quieto');
-      }, 3000);
-    }
-    ['pointermove', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, acordar));
-    addEventListener('pagehide', () => { if (peer) peer.destroy(); });
-    addEventListener('pageshow', e => { if (e.persisted && !acabou) recomecar(); });
-
-    conectar();
+    $('mostrar').disabled = false;
+    if ($('sala').hidden) { minhaTela.getTracks().forEach(t => t.stop()); minhaTela = null; return; }
+    const v = minhaTela.getVideoTracks()[0];
+    v.contentHint = $('modo').value;
+    v.addEventListener('ended', pararTela);
+    avisar('avisoSala', minhaTela.getAudioTracks().length ? ''
+      : 'Sua tela está sem som. Para mandar áudio, pare e comece de novo marcando a opção de compartilhar áudio na janela de captura.');
+    for (const q of gente.values()) { mandar(q, { t: 'tela', ativa: true }); mandarTela(q); }
+    pintar();
   }
+
+  function pararTela() {
+    if (!minhaTela) return;
+    minhaTela.getTracks().forEach(t => t.stop());
+    minhaTela = null;
+    for (const q of gente.values()) { mandar(q, { t: 'tela', ativa: false }); soltarSaida(q); }
+    avisar('avisoSala', '');
+    pintar();
+  }
+
+  function mandarTela(q) {
+    soltarSaida(q);
+    // Cada pessoa recebe uma cópia da captura: internet ruim de um não piora a imagem dos outros.
+    const copia = minhaTela.clone();
+    copia.getVideoTracks()[0].contentHint = $('modo').value;
+    const call = eu && eu.peer.call(idDe(q.lugar), copia);
+    const denovo = () => setTimeout(() => { if (minhaTela && gente.get(q.lugar) === q && q.saida === call) mandarTela(q); }, 3000);
+    q.copia = copia;
+    q.saida = call;
+    if (!call) return denovo();
+    const pc = call.peerConnection, original = pc.setRemoteDescription.bind(pc);
+    pc.setRemoteDescription = d => original(preparar(d));
+    pc.addEventListener('connectionstatechange', () => {
+      if (pc.connectionState === 'connected') ajustar(call);
+      if (pc.connectionState === 'failed') denovo();
+    });
+    call.on('error', () => {});
+  }
+  function soltarSaida(q) {
+    if (q.copia) q.copia.getTracks().forEach(t => t.stop());
+    const c = q.saida;
+    q.copia = q.saida = null;
+    if (c) try { c.close(); } catch {}
+  }
+
+  // Aplica modo e qualidade em quem já está assistindo, sem reconectar.
+  function ajustar(call) {
+    const pc = call && call.peerConnection;
+    if (!pc) return;
+    for (const s of pc.getSenders()) {
+      if (!s.track) continue;
+      const p = s.getParameters();
+      if (!p.encodings || !p.encodings.length) continue;
+      if (s.track.kind === 'video') {
+        p.encodings[0].maxBitrate = $('mbps').value * 1e6;
+        p.degradationPreference = $('modo').value === 'motion' ? 'maintain-framerate' : 'maintain-resolution';
+      } else p.encodings[0].maxBitrate = 128000;
+      s.setParameters(p).catch(() => {});
+    }
+  }
+
+  // Ajusta a resposta de quem assiste antes de aplicá-la aqui:
+  // - estéreo, porque por padrão o navegador manda o áudio em mono;
+  // - banda inicial maior, porque o padrão (~300 kbps) encolhe a imagem e ela pode não voltar ao tamanho normal.
+  function preparar(d) {
+    if (!d || !d.sdp) return d;
+    const inicio = Math.min(3000, $('mbps').value * 800), saida = [];
+    for (const l of d.sdp.split('\r\n')) {
+      const m = l.match(/^a=rtpmap:(\d+) (opus|VP8|VP9|H264|AV1)\//i);
+      const f = l.match(/^a=fmtp:(\d+) /);
+      const codec = f && (d.sdp.match(new RegExp(`a=rtpmap:${f[1]} (\\w+)/`)) || [])[1];
+      if (m) {
+        saida.push(l);
+        const extra = m[2].toLowerCase() === 'opus' ? 'stereo=1' : `x-google-start-bitrate=${inicio}`;
+        if (!d.sdp.includes(`a=fmtp:${m[1]} `)) saida.push(`a=fmtp:${m[1]} ${extra}`);
+      } else if (codec && /^opus$/i.test(codec)) saida.push(/[; ]stereo=/.test(l) ? l : l + ';stereo=1');
+      else if (codec && /^(VP8|VP9|H264|AV1)$/i.test(codec)) saida.push(`${l};x-google-start-bitrate=${inicio}`);
+      else saida.push(l);
+    }
+    return { type: d.type, sdp: saida.join('\r\n') };
+  }
+
+  // Depois de uma queda de internet o navegador pode deixar a imagem pequena para sempre.
+  // Se ela continua reduzida, reaplica o modo, o que faz o vídeo voltar ao tamanho cheio.
+  async function vigiar(q) {
+    const pc = q.saida.peerConnection, minha = eu && quadros.get(eu.lugar), cheia = minha ? minha.video.videoWidth : 0;
+    if (!pc || !cheia) return;
+    let largura = 0, cpu = false;
+    (await pc.getStats()).forEach(r => {
+      if (r.type === 'outbound-rtp' && r.kind === 'video') { largura = r.frameWidth || 0; cpu = r.qualityLimitationReason === 'cpu'; }
+    });
+    if (!largura || cpu || !q.copia) return;
+    if (largura >= cheia * .6) { q.baixo = 0; q.folga = Math.max(2, q.folga - .1); return; }
+    if (++q.baixo < q.folga) return;
+    q.baixo = 0;
+    q.folga = Math.min(12, q.folga * 2);                  // se não adiantar, insiste cada vez menos
+    const t = q.copia.getVideoTracks()[0];
+    t.contentHint = $('modo').value === 'motion' ? 'detail' : 'motion';
+    setTimeout(() => { t.contentHint = $('modo').value; }, 300);
+  }
+
+  /* ---------- Desenhar a sala ---------- */
+  const el = (tag, classe, texto) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texto) e.textContent = texto; return e; };
+  const ICONES = {
+    som: 'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12',
+    mudo: 'M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6',
+    ampliar: 'M3 4h18v11H3zM3 20h5M10 20h4M16 20h5',
+    cheia: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'
+  };
+  function icone(botao, qual, rotulo) {
+    botao.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[qual]}"/></svg>`;
+    botao.title = rotulo;
+    botao.setAttribute('aria-label', rotulo);
+  }
+
+  let apagar = 0;
+  function novidade(txt) {
+    $('novidade').textContent = txt;
+    clearTimeout(apagar);
+    apagar = setTimeout(() => $('novidade').textContent = '', 6000);
+  }
+
+  function criarQuadro(k, minha) {
+    const caixa = el('figure', 'tela'), video = el('video'), espera = el('div', 'espera'), nomeEl = el('figcaption');
+    const acoes = el('div', 'acoes'), som = el('button'), volume = el('input'), ampliar = el('button'), cheia = el('button', 'cheia');
+    video.autoplay = video.playsInline = true;
+    video.muted = minha;
+    volume.type = 'range'; volume.max = 100; volume.value = 100; volume.title = 'Volume'; volume.setAttribute('aria-label', 'Volume');
+    [som, ampliar, cheia].forEach(b => b.type = 'button');
+    const q = { caixa, video, espera, nomeEl, som, volume, ampliar };
+    q.botaoSom = () => icone(som, video.muted ? 'mudo' : 'som', video.muted ? 'Ativar som' : 'Tirar som');
+    q.botaoSom();
+    icone(cheia, 'cheia', 'Tela cheia');
+    som.onclick = () => { video.muted = !video.muted; som.classList.remove('chama'); q.botaoSom(); video.play().catch(() => {}); };
+    volume.oninput = () => { video.volume = volume.value / 100; if (video.muted) som.onclick(); };
+    const focar = () => { foco = foco === k ? 0 : k; pintar(); };
+    ampliar.onclick = focar;
+    cheia.onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (caixa.requestFullscreen) caixa.requestFullscreen().catch(() => {});
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();      // iPhone
+    };
+    caixa.onclick = e => { if (!acoes.contains(e.target) && quadros.size > 1 && !document.fullscreenElement) focar(); };
+    caixa.ondblclick = e => { if (!acoes.contains(e.target)) cheia.onclick(); };
+    acoes.append(som, volume, ampliar, cheia);
+    caixa.append(video, espera, nomeEl, acoes);
+    $('telas').append(caixa);
+    quadros.set(k, q);
+    return q;
+  }
+
+  function tocar(q, s, minha) {
+    q.video.srcObject = s;
+    if (!s) return;
+    q.video.play().catch(e => {
+      if (e.name !== 'NotAllowedError' || minha) return;
+      q.video.muted = true;                               // o navegador exige um clique para liberar o som
+      q.som.classList.add('chama');
+      q.botaoSom();
+      q.video.play().catch(() => {});
+    });
+  }
+
+  function pintar() {
+    if ($('sala').hidden) return;
+    const meuLugar = eu ? eu.lugar : 0;
+    const telas = [...gente.values()].filter(q => q.tela).map(q => ({ k: q.lugar, nome: q.nome, stream: q.stream }));
+    if (minhaTela) telas.unshift({ k: meuLugar, nome: 'Você', stream: minhaTela, minha: true });
+
+    for (const [k, q] of quadros) if (!telas.some(t => t.k === k && !!t.minha === !!q.minha)) { q.video.srcObject = null; q.caixa.remove(); quadros.delete(k); }
+    if (!quadros.has(foco)) foco = 0;
+    for (const t of telas) {
+      const q = quadros.get(t.k) || criarQuadro(t.k, !!t.minha);
+      q.minha = !!t.minha;
+      if (q.video.srcObject !== (t.stream || null)) tocar(q, t.stream || null, t.minha);
+      q.nomeEl.textContent = t.minha ? 'Você está mostrando' : t.nome;
+      q.espera.textContent = `Carregando a tela de ${t.nome}…`;
+      q.espera.hidden = !!t.stream;
+      q.som.hidden = q.volume.hidden = !!t.minha || !t.stream || !t.stream.getAudioTracks().length;
+      q.ampliar.hidden = telas.length < 2;
+      icone(q.ampliar, 'ampliar', foco === t.k ? 'Voltar à grade' : 'Destacar esta tela');
+      q.caixa.classList.toggle('foco', foco === t.k);
+    }
+    const n = telas.length, emPe = matchMedia('(max-aspect-ratio:1/1)').matches;
+    $('telas').hidden = !n;
+    $('vazio').hidden = !!n;
+    $('telas').classList.toggle('focada', !!foco && n > 1);
+    $('telas').style.setProperty('--col', n < 2 ? 1 : emPe ? (n < 4 ? 1 : 2) : n < 5 ? 2 : 3);
+    $('telas').style.setProperty('--resto', Math.max(1, n - 1));
+    document.body.classList.toggle('ao-vivo', n > 0);
+    $('vazioTexto').textContent = gente.size ? 'Qualquer um da sala pode começar, inclusive ao mesmo tempo.' : 'Mande o convite para os amigos ou comece você mesmo.';
+
+    const ficha = (k, nomePessoa, mostrando, sou) => {
+      const li = el('li', mostrando ? 'ativo' : ''), texto = el('div');
+      const medalha = el('span', 'medalha', [...nomePessoa][0].toUpperCase());
+      medalha.style.setProperty('--cor', CORES[(k || 1) - 1]);
+      medalha.setAttribute('aria-hidden', 'true');
+      texto.append(el('b', '', sou ? `${nomePessoa} (você)` : nomePessoa), el('small', '', mostrando ? 'Mostrando a tela' : 'Na sala'));
+      li.append(medalha, texto);
+      return li;
+    };
+    const lista = [ficha(meuLugar, nome, !!minhaTela, true), ...[...gente.values()].sort((a, b) => a.lugar - b.lugar).map(q => ficha(q.lugar, q.nome, q.tela))];
+    while (lista.length < MAX) { const li = el('li', 'vago'), d = el('div'); d.append(el('b', '', 'Lugar vago')); li.append(el('span', 'medalha'), d); lista.push(li); }
+    $('gente').replaceChildren(...lista);
+
+    $('mostrar').hidden = !podeMostrar;
+    $('mostrar').textContent = minhaTela ? 'Parar de mostrar' : 'Mostrar minha tela';
+    $('mostrar').className = minhaTela ? 'stop' : 'main';
+    $('modo').parentElement.hidden = $('mbps').parentElement.hidden = !podeMostrar;
+    const mb = +$('mbps').value;
+    $('dica').textContent = !podeMostrar ? 'Neste aparelho dá para assistir. Para mostrar a tela, entre pelo computador.'
+      : minhaTela && gente.size ? `Até ${gente.size * mb} Mbps do seu upload agora (${mb} por pessoa).` : `Até ${mb} Mbps do seu upload por pessoa.`;
+  }
+
+  /* ---------- Botões ---------- */
+  $('mostrar').onclick = () => minhaTela ? pararTela() : mostrar();
+  $('sair').onclick = () => sair('');
+  $('copiar').onclick = async () => {
+    const link = `${location.origin}${location.pathname}?sala=${sala}`;
+    try { await navigator.clipboard.writeText(link); $('copiar').textContent = 'Copiado'; }
+    catch { avisar('avisoSala', `Copie o convite: ${link}`); }
+    setTimeout(() => $('copiar').textContent = 'Copiar convite', 1800);
+  };
+  $('modo').onchange = $('mbps').onchange = () => {
+    if (minhaTela) minhaTela.getVideoTracks()[0].contentHint = $('modo').value;
+    for (const q of gente.values()) if (q.saida) { q.copia.getVideoTracks()[0].contentHint = $('modo').value; ajustar(q.saida); }
+    pintar();
+  };
+  addEventListener('resize', pintar);
+  addEventListener('beforeunload', e => { if (minhaTela) e.preventDefault(); });
+  addEventListener('pagehide', () => { const p = desligar(); if (p) p.destroy(); });
+  addEventListener('pageshow', e => { if (e.persisted && !$('sala').hidden) reentrar(); });
+
+  $('nome').value = guardar.ler('palacio-nome');
+  portaria();
 }
 </script>
 </body>

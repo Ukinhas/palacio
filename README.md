@@ -1,21 +1,21 @@
 # Palacio
 
-Transmita sua tela para os amigos direto do navegador, por WebRTC. É uma página estática: não há backend, login nem gravação.
+Sala para até 5 pessoas mostrarem a tela umas às outras direto do navegador, por WebRTC. É uma página estática: não há backend, login nem gravação.
 
 ## Usar
 
-1. Abra o site no Chrome ou Edge do computador e clique em **Transmitir minha tela**.
-2. Na janela de captura, marque a opção de compartilhar áudio se quiser som.
-3. Copie o link e mande para os amigos. Eles só precisam abrir, inclusive no celular.
+1. Abra o site, escolha um nome e clique em **Criar sala**.
+2. Clique em **Copiar convite** e mande para os amigos. O mesmo link serve sempre.
+3. Qualquer pessoa pode clicar em **Mostrar minha tela**, inclusive várias ao mesmo tempo. Para mandar som, marque a opção de compartilhar áudio na janela de captura.
 
-Mantenha a aba aberta enquanto transmite. Cada transmissão gera um link novo.
+Clique em uma tela para destacá-la. A sala continua mesmo se quem criou sair.
 
 ## Limites
 
-- O vídeo sai uma vez para cada pessoa, então o upload necessário é a qualidade escolhida vezes o número de espectadores. Funciona bem com até cerca de 5.
-- Quem tiver o link assiste, e a conexão direta pode expor o IP de quem participa.
-- O celular assiste, mas não transmite.
+- Cada tela sai uma vez para cada pessoa: com 5 na sala, mostrar em qualidade Boa usa até 12 Mbps de upload.
+- Quem tiver o link pode entrar, e a conexão direta pode expor o IP de quem participa.
+- O celular assiste, mas não mostra a tela.
 
 ## Configurar
 
-Para usar seu próprio servidor TURN, preencha `ICE_SERVERS` no começo do script em `index.html`. Vazio, a página usa os servidores públicos do PeerJS.
+Se alguém não conseguir se conectar por causa da rede, é preciso um servidor TURN: preencha `ICE_SERVERS` no começo do último script de `index.html`. O limite de pessoas é a constante `MAX`.
