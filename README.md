@@ -1,4 +1,4 @@
-# Telão
+# Palacio
 
 Transmita sua tela para os amigos direto do navegador, por WebRTC. É uma página estática: não há backend, login nem gravação.
 

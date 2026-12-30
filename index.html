@@ -5,87 +5,126 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#2b0a16">
-<title>Telão</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b0a16'/%3E%3Crect x='5' y='8' width='22' height='14' rx='2' fill='%23ffd9a0'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#141829">
+<title>Palacio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23141829'/%3E%3Cpath fill='%23dfe6f0' d='M24 6l1.500 6c4 1 6 4 6.500 8h4v-4l3-5 3 5v24H6V16l3-5 3 5v4h4c.5-4 2.500-7 6.500-8z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#2b0a16;--deep:#1a050d;--line:#6b2a3f;--ink:#fff1e2;--soft:#e2b9b4;--light:#ffd9a0;--red:#e8364f}
+:root{color-scheme:dark;--bg:#141829;--deep:#0c0f1c;--line:#5a6585;--ink:#f3f6fb;--soft:#b9c3d8;--light:#dfe6f0;--gas:#ffd08a;--red:#a92a45;
+--prata:linear-gradient(180deg,#fff,#dde4ee 38%,#aab5c8 52%,#d3dbe7 78%,#f6f9fc);
+--metal:linear-gradient(135deg,#f7fafd,#8d98ae 18%,#eef2f8 36%,#6c7790 54%,#e6ecf4 72%,#97a2b7 88%,#f7fafd)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse 90% 70% at 50% 0,#36406a,transparent 75%) no-repeat,var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:clip}
 h1,h2,p{margin:0}
-button{font:inherit;font-weight:650;color:inherit;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer}
-button:hover{border-color:var(--soft)}
-button.main{background:var(--light);border-color:var(--light);color:#2b0a16}
-button.main:hover{background:#ffe6c0}
-button.stop{background:var(--red);border-color:var(--red);color:#fff}
+h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700}
+button{font:inherit;font-weight:700;color:inherit;min-height:48px;padding:0 20px;border-radius:4px;border:1px solid var(--line);background:#1d2338;cursor:pointer}
+button:hover{border-color:var(--light)}
+button.main{background:var(--prata);border-color:#f6f9fc;color:#1a2036;box-shadow:inset 0 0 0 3px #ffffff66,0 2px 14px #0006}
+button.main:hover{filter:brightness(1.08)}
+button.stop{background:var(--red);border-color:#d8627a;color:#fff}
 button:disabled{opacity:.6;cursor:default}
-:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+:focus-visible{outline:3px solid var(--gas);outline-offset:3px}
+@keyframes gira{to{transform:rotate(1turn)}}
+@keyframes voa{from{transform:translateX(790px)}to{transform:translateX(1010px)}}
+@keyframes brilha{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* Engrenagens no fundo da página */
+.eng{position:fixed;z-index:-1;fill:#8c98b8;opacity:.13;animation:gira 160s linear infinite}
+.e1{width:440px;left:-190px;bottom:-150px}
+.e2{width:250px;left:150px;bottom:-140px;animation-direction:reverse;animation-duration:91s}
+.e3{width:520px;right:-240px;top:-170px}
+/* Durante a transmissão nada se mexe, para o computador cuidar só do vídeo */
+body:has(.ao-vivo) .eng{animation-play-state:paused}
+
 /* Quem transmite */
-#host{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;margin-bottom:16px}
-.top h1{font-size:30px;font-weight:800;font-stretch:125%;line-height:1}
-#plateia{font-weight:600;color:var(--light);text-align:right}
-.palco{position:relative;aspect-ratio:16/9;min-height:300px;max-height:66vh;width:100%;border-radius:14px;overflow:hidden;background:var(--deep);display:grid;place-items:center;box-shadow:0 0 120px -20px #ffd9a040}
-.palco::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 85% at 50% 0,#ffd9a03d,transparent 70%),repeating-linear-gradient(90deg,#4a1024 0 14px,#5d1830 22px,#3a0c1c 38px,#4a1024 46px)}
-.palco.ao-vivo::before{display:none}
+#host{position:relative;max-width:1032px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;margin-bottom:18px}
+.marca{display:flex;align-items:center;gap:12px}
+.marca svg{width:46px;height:46px;flex:none}
+.top h1{font-size:36px;line-height:1.1;background:var(--prata);-webkit-background-clip:text;background-clip:text;color:transparent}
+#plateia{font-weight:700;color:var(--gas);text-align:right}
+.moldura{position:relative}
+.canto{position:absolute;width:46px;height:46px;z-index:2;filter:drop-shadow(0 2px 4px #0009)}
+.c1{left:-13px;top:-13px}.c2{right:-13px;top:-13px}.c3{left:-13px;bottom:-13px}.c4{right:-13px;bottom:-13px}
+.poste{display:none;position:absolute;bottom:0;width:74px;height:430px}
+.p1{right:calc(100% + 14px)}.p2{left:calc(100% + 14px)}
+@media(min-width:1210px){.poste{display:block}}
+.palco{position:relative;aspect-ratio:16/9;min-height:430px;max-height:68vh;width:100%;overflow:hidden;border:10px solid transparent;border-radius:6px;background:linear-gradient(#0c0f1c,#0c0f1c) padding-box,var(--metal) border-box;box-shadow:0 0 0 1px #0c0f1c,0 18px 60px #0009}
 .palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.convite{position:relative;text-align:center;padding:24px;max-width:560px}
-.convite h2{font-size:clamp(30px,5.4vw,50px);line-height:1.05;font-weight:800;font-stretch:115%;text-wrap:balance}
-.convite p{margin:14px 0 24px}
-.convite button{font-size:18px;min-height:56px;padding:0 28px}
-.aviso{margin-top:16px;padding:14px 16px;border-radius:10px;background:#5d1830;border:1px solid var(--line)}
-.link{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-top:16px}
-.link input{font:inherit;font-size:16px;width:100%;height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink);text-overflow:ellipsis}
+.palco.ao-vivo .cena{display:none}
+.cena{position:absolute;inset:0;width:100%;height:100%}
+.cena .dirigivel{transform:translateX(860px);animation:voa 50s ease-in-out -15s infinite alternate}
+.cena .fluido{animation:brilha 5s ease-in-out infinite}
+.convite{position:relative;text-align:center;padding:clamp(20px,3.4vw,38px) 20px;max-width:580px;margin:0 auto}
+.convite h2{font-size:clamp(32px,5vw,50px);line-height:1.05;text-wrap:balance;text-shadow:0 2px 18px #0c0f1ccc}
+.convite p{margin:10px 0 18px;text-shadow:0 1px 8px #0c0f1c}
+.convite button{font-size:19px;min-height:54px;padding:0 28px}
+.aviso{margin-top:22px;padding:14px 16px;border-radius:4px;background:#232a44;border:1px solid var(--line)}
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-top:24px}
+.link input{font:inherit;width:100%;height:48px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--deep);color:var(--ink);text-overflow:ellipsis}
 .ajustes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
 fieldset{border:0;margin:0;padding:0}
-legend{padding:0;margin-bottom:10px;font-weight:650}
+legend{padding:0;margin-bottom:10px;font-weight:700}
 .opcoes{display:flex;gap:8px}
-.opcoes label{position:relative;flex:1;display:grid;place-items:center;text-align:center;min-height:48px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);cursor:pointer;line-height:1.2}
+.opcoes label{position:relative;flex:1;display:grid;place-items:center;text-align:center;min-height:48px;padding:6px 10px;border-radius:4px;border:1px solid var(--line);background:#1d2338;cursor:pointer;line-height:1.2}
 .opcoes input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.opcoes label:has(:checked){background:var(--ink);border-color:var(--ink);color:#2b0a16;font-weight:650}
-.opcoes label:has(:focus-visible){outline:3px solid var(--light);outline-offset:3px}
-.dica{margin-top:10px;font-size:15px;color:var(--soft)}
-@media(max-width:640px){.ajustes{grid-template-columns:minmax(0,1fr)}.link{grid-template-columns:1fr 1fr}.link input{grid-column:1/-1}}
+.opcoes label:has(:checked){background:var(--prata);border-color:#f6f9fc;color:#1a2036;font-weight:700}
+.opcoes label:has(:focus-visible){outline:3px solid var(--gas);outline-offset:3px}
+.dica{margin-top:10px;font-size:16px;color:var(--soft)}
+@media(max-width:640px){.ajustes{grid-template-columns:minmax(0,1fr)}.link{grid-template-columns:1fr 1fr}.link input{grid-column:1/-1}.c1,.c3{left:-9px}.c2,.c4{right:-9px}}
 
 /* Quem assiste */
 #sala{position:fixed;inset:0;background:#000}
 #sala video{width:100%;height:100%;object-fit:contain;display:block}
-#recado{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:var(--bg)}
-#recado h2{font-size:clamp(28px,5vw,42px);line-height:1.08;font-weight:800;font-stretch:115%;text-wrap:balance}
-#recado p{max-width:46ch;color:var(--soft)}
-#recado button{margin-top:8px}
+#recado{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:max(48px,13vh) 24px 24px;text-align:center;background:var(--bg);overflow:hidden}
+#recado>:not(.cena){position:relative}
+#recado h2{font-size:clamp(32px,5vw,48px);line-height:1.08;text-wrap:balance;text-shadow:0 2px 18px #0c0f1ccc}
+#recado p{max-width:46ch;text-shadow:0 1px 8px #0c0f1c}
+#recado button{margin-top:6px}
 .barra{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:40px 16px max(20px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000c);transition:opacity .25s}
-.barra button{background:#1a050dd9}
-.barra button.main{background:var(--light)}
 #sala.quieto{cursor:none}
 #sala.quieto .barra:not(:focus-within){opacity:0}
 </style>
 </head>
 <body>
 
+<svg class="eng e1" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+<svg class="eng e2" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+<svg class="eng e3" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+
 <main id="host" hidden>
   <div class="top">
-    <h1>Telão</h1>
+    <div class="marca">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#dfe6f0" d="M24 2l1.5 6c5 1 8 5 8.500 10H38V13l3-6 3 6v31H4V13l3-6 3 6v5h4c.5-5 3.500-9 8.500-10z"/><path fill="#1a2036" d="M20 44V32a4 4 0 0 1 8 0v12zM12 25h4v7h-4zm20 0h4v7h-4z"/></svg>
+      <h1>Palacio</h1>
+    </div>
     <p id="plateia" role="status" hidden></p>
   </div>
 
-  <div class="palco" id="palco">
-    <video id="previa" muted autoplay playsinline hidden></video>
-    <div class="convite" id="convite">
-      <h2>Sua tela, com os amigos na plateia</h2>
-      <p>Escolha o que mostrar e mande o link. Quem recebe só precisa abrir.</p>
-      <button class="main" id="iniciar">Transmitir minha tela</button>
+  <div class="moldura">
+    <svg class="poste p1" viewBox="0 0 74 430" aria-hidden="true"></svg>
+    <svg class="poste p2" viewBox="0 0 74 430" aria-hidden="true"></svg>
+    <div class="palco" id="palco">
+      <svg class="cena" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <video id="previa" muted autoplay playsinline hidden></video>
+      <div class="convite" id="convite">
+        <h2>Abra as portas do palácio</h2>
+        <p>Mostre sua tela e mande o convite. Quem recebe só precisa abrir.</p>
+        <button class="main" id="iniciar">Transmitir minha tela</button>
+      </div>
     </div>
+    <svg class="canto c1" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <svg class="canto c2" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <svg class="canto c3" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <svg class="canto c4" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
   </div>
 
   <div class="link" id="linha" hidden>
-    <input id="link" readonly aria-label="Link da sala">
+    <input id="link" readonly aria-label="Link do convite">
     <button class="main" id="copiar">Copiar link</button>
     <button class="stop" id="parar">Parar</button>
   </div>
@@ -119,11 +158,102 @@ legend{padding:0;margin-bottom:10px;font-weight:650}
     <button id="cheia">Tela cheia</button>
   </div>
   <div id="recado" role="status">
-    <h2 id="rTitulo">Entrando na sala…</h2>
+    <svg class="cena" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <h2 id="rTitulo">Entrando no palácio…</h2>
     <p id="rTexto"></p>
     <button class="main" id="rBotao" hidden></button>
   </div>
 </main>
+
+<script>
+{
+  // Toda a arte é desenhada aqui, sem imagens externas.
+  const todos = (q, f) => document.querySelectorAll(q).forEach(f);
+
+  const engrenagem = (dentes, furo) => {
+    let d = '';
+    for (let i = 0; i < dentes; i++) for (const [a, r] of [[-.27, 80], [-.17, 97], [.17, 97], [.27, 80]]) {
+      const t = (i + a) / dentes * 2 * Math.PI;
+      d += `${d ? 'L' : 'M'}${(r * Math.cos(t)).toFixed(1)} ${(r * Math.sin(t)).toFixed(1)}`;
+    }
+    const aro = (r, x = 0, y = 0) => `M${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}`;
+    d += 'Z' + aro(furo);
+    for (let i = 0; i < 6; i++) d += aro(15, +(51 * Math.cos(i * Math.PI / 3)).toFixed(1), +(51 * Math.sin(i * Math.PI / 3)).toFixed(1));
+    return `<path fill-rule="evenodd" d="${d}"/>`;
+  };
+  todos('.eng', e => e.innerHTML = engrenagem(24, 16));
+  todos('.canto', (e, i) => e.innerHTML = `<defs><linearGradient id="k${i}" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8d98ae"/><stop offset="1" stop-color="#eef2f8"/></linearGradient></defs><circle r="78" fill="#2a3252"/><g fill="url(#k${i})">${engrenagem(12, 20)}</g><circle r="20" fill="#ffd08a"/>`);
+
+  todos('.poste', (e, i) => e.innerHTML = `<defs><radialGradient id="luz${i}"><stop stop-color="#ffd08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient><linearGradient id="ferro${i}"><stop stop-color="#6c7790"/><stop offset=".45" stop-color="#eef2f8"/><stop offset="1" stop-color="#5a6585"/></linearGradient></defs>
+    <circle cx="37" cy="62" r="37" fill="url(#luz${i})"/>
+    <g fill="url(#ferro${i})"><path d="M34 0h6v12h-6zM18 30l12-18h14l12 18zM22 92h30l-6 12H28z"/><path d="M33 104h8v286h-8zM27 122h20v7H27zM29 250h16v6H29zM24 384h26l5 24H19zM12 408h50v22H12z"/><path d="M12 116h50v4H12z"/><circle cx="12" cy="118" r="4"/><circle cx="62" cy="118" r="4"/></g>
+    <path fill="#fff1cf" d="M22 32h30l-3 58H25z"/><path fill="#ffb95e" d="M37 48c8 12 7 26 0 28-7-2-8-16 0-28z"/>
+    <path stroke="#3a4468" stroke-width="2" fill="none" d="M22 32h30l-3 58H25zM37 32v14M37 78v12"/>`);
+
+  function cidade() {
+    let s = 7;
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    const ret = (x, y, w, h, c) => `<path fill="${c}" d="M${x} ${y}h${w}v${h}h${-w}z"/>`;
+    const janela = (x, y, w, h, c) => `<path fill="${c}" d="M${x} ${y + h}v${-h + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0v${h - w / 2}z"/>`;
+
+    // Casas com mansarda, chaminés e janelas acesas
+    const casa = (x, w, topo, c, telha, acesas) => {
+      const t = 26 + rnd() * 22;
+      let o = ret(x + w * .18, topo - t - 16, 9, 30, telha) + ret(x + w * .68, topo - t - 11, 9, 30, telha);
+      o += `<path fill="${telha}" d="M${x - 3} ${topo}l9 ${-t}h${w - 12}l9 ${t}z"/>` + ret(x, topo, w, 600 - topo, c) + ret(x - 3, topo, w + 6, 4, telha);
+      if (acesas) for (let y = topo + 16; y < 520; y += 34) for (let k = x + 11; k < x + w - 14; k += 23)
+        o += janela(k, y, 10, 18, rnd() < acesas ? '#ffd08a' : telha);
+      return o;
+    };
+    const fila = (de, ate, min, max, c, telha, acesas) => {
+      let o = '';
+      for (let x = de; x < ate;) { const w = 48 + rnd() * 42; o += casa(x, w, min + rnd() * (max - min), c, telha, acesas); x += w; }
+      return o;
+    };
+
+    const torre = (x, w, topo, ponta) => ret(x - w / 2, topo, w, 550 - topo, 'url(#prata)') + ret(x - w / 2 - 4, topo - 5, w + 8, 7, '#f7fafd')
+      + `<path fill="url(#telhado)" d="M${x - w / 2 - 4} ${topo - 5}Q${x - 3} ${topo - 24} ${x} ${ponta}Q${x + 3} ${topo - 24} ${x + w / 2 + 4} ${topo - 5}z"/><circle cx="${x}" cy="${ponta}" r="3" fill="#fff"/>`
+      + janela(x - 5, topo + 16, 10, 24, '#ffd08a') + janela(x - 5, topo + 60, 10, 24, '#ffd08a');
+
+    let p = '';
+    p += ret(338, 470, 524, 80, 'url(#prata)') + ret(334, 464, 532, 8, '#f7fafd');
+    for (let x = 364; x < 850; x += 26) if (x < 478 || x > 712) p += janela(x, 488, 12, 32, '#ffd08a');
+    for (const l of [-1, 1]) p += torre(600 + l * 262, 40, 404, 330) + torre(600 + l * 112, 34, 412, 346);
+    p += ret(494, 436, 212, 114, 'url(#prata)') + `<path fill="#f7fafd" d="M486 438L600 404l114 34z"/><path fill="#8d98ae" d="M520 434l80-24 80 24z"/>`;
+    p += ret(552, 380, 96, 30, 'url(#prata)') + `<path fill="url(#telhado)" d="M546 382c2-40 30-54 54-56 24 2 52 16 54 56z"/><path fill="none" stroke="#f7fafd" stroke-width="2" d="M600 326v56M600 326c-22 8-30 30-30 56M600 326c22 8 30 30 30 56"/>`;
+    p += ret(592, 312, 16, 16, '#f7fafd') + '<path fill="#dfe6f0" d="M590 313l10-28 10 28z"/>';
+    for (let x = 562; x < 640; x += 17) p += janela(x, 386, 9, 20, '#ffd08a');
+    for (const x of [510, 536, 652, 678]) p += ret(x, 446, 8, 104, '#fff') + janela(x + (x < 600 ? 11 : -13), 466, 10, 30, '#ffd08a');
+    p += janela(574, 470, 52, 80, '#ffd08a') + '<path stroke="#7c879f" stroke-width="3" d="M600 472v78M574 512h52"/>';
+
+    // Torre do relógio
+    const rel = '<path fill="#2b3352" d="M92 196h96v404H92z"/><path fill="#3d4770" d="M84 188h112v12H84zM88 292h104v8H88zM90 188l50-116 50 116z"/><path fill="#3d4770" d="M137 40h6v36h-6z"/><circle cx="140" cy="245" r="37" fill="#aab5c8"/><circle cx="140" cy="245" r="31" fill="#fff1cf"/><path stroke="#232a44" stroke-width="4" stroke-linecap="round" d="M140 245v-22M140 245l15 9"/>'
+      + [320, 370, 420, 470].map(y => janela(110, y, 14, 30, '#ffd08a') + janela(156, y, 14, 30, y % 100 ? '#ffd08a' : '#3d4770')).join('');
+
+    const dirigivel = '<g class="dirigivel"><g transform="translate(0 262) scale(.72)"><path fill="#aab5c8" d="M0 0c22-32 118-32 148 0-30 32-126 32-148 0z"/><path fill="#eef2f8" d="M6-4C30-28 114-28 142-4 110-14 40-14 6-4z"/><path fill="none" stroke="#6c7790" stroke-width="1.500" d="M44-22c-9 14-9 30 0 44M76-24v48M108-21c9 14 9 28 0 42"/><path fill="#6c7790" d="M2 0l-22-18v36zM50 30h50l-7 14H57z"/><path stroke="#6c7790" stroke-width="2" d="M56 22v10M94 22v10"/><path fill="#ffd08a" d="M62 33h7v5h-7zm12 0h7v5h-7zm12 0h7v5h-7z"/></g></g>';
+
+    let estrelas = '';
+    for (let i = 0; i < 60; i++) estrelas += `<circle cx="${(rnd() * 1200).toFixed()}" cy="${(rnd() * 260).toFixed()}" r="${(.6 + rnd() * 1.1).toFixed(1)}"/>`;
+
+    return `<defs>
+      <linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#141a33"/><stop offset=".5" stop-color="#3c4672"/><stop offset=".8" stop-color="#8e97bb"/><stop offset="1" stop-color="#c9cfe0"/></linearGradient>
+      <linearGradient id="prata"><stop stop-color="#8d98ae"/><stop offset=".3" stop-color="#eef2f8"/><stop offset=".6" stop-color="#c3ccda"/><stop offset="1" stop-color="#7c879f"/></linearGradient>
+      <linearGradient id="telhado"><stop stop-color="#4d5a80"/><stop offset=".4" stop-color="#a9b8d6"/><stop offset="1" stop-color="#44507a"/></linearGradient>
+      <linearGradient id="rio" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#b4c0d3"/><stop offset="1" stop-color="#77839d"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="#e8f3ff" stop-opacity=".55"/><stop offset="1" stop-color="#e8f3ff" stop-opacity="0"/></radialGradient></defs>
+      <path fill="url(#ceu)" d="M0 0h1200v600H0z"/><g fill="#fff" opacity=".7">${estrelas}</g>
+      <circle cx="905" cy="130" r="150" fill="url(#halo)"/><circle cx="905" cy="130" r="50" fill="#eef4fb"/><path fill="#d5deea" d="M884 108a13 13 0 1 0 1 0zM921 141a9 9 0 1 0 1 0zM917 99a6 6 0 1 0 1 0z"/>
+      ${dirigivel}
+      <g opacity=".55">${fila(-20, 1210, 380, 470, '#7480a6', '#65719a', 0)}</g>
+      <ellipse cx="600" cy="480" rx="430" ry="190" fill="url(#halo)"/>${p}
+      ${fila(-10, 235, 330, 440, '#2b3352', '#3d4770', .5)}${fila(892, 1210, 300, 430, '#2b3352', '#3d4770', .5)}${rel}
+      <path fill="#1d2338" d="M0 540h1200v14H0z"/><path fill="url(#rio)" d="M0 554h1200v46H0z"/>
+      <g class="fluido" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M60 570h150M300 584h90M520 568h170M760 586h120M940 572h190M430 592h60M1040 592h80"/></g>`;
+  }
+  // Só uma das duas cenas aparece: a de quem transmite ou a de quem assiste.
+  document.querySelector(new URLSearchParams(location.search).get('sala') ? '#recado .cena' : '#palco .cena').innerHTML = cidade();
+}
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
 <script>
@@ -403,11 +533,11 @@ legend{padding:0;margin-bottom:10px;font-weight:650}
           ? recado('A transmissão caiu', 'Quem estava transmitindo saiu da sala.', 'Tentar de novo', recomecar)
           : recado('Não deu para conectar', 'Sua rede pode estar bloqueando a conexão. Troque entre Wi-Fi e dados móveis e tente de novo.', 'Tentar de novo', recomecar);
       const ms = ESPERAS[tentativa++];
-      recado(jaViu ? 'Reconectando…' : 'Entrando na sala…', `Tentativa ${tentativa} de ${ESPERAS.length}`);
+      recado(jaViu ? 'Reconectando…' : 'Entrando no palácio…', `Tentativa ${tentativa} de ${ESPERAS.length}`);
       espera = setTimeout(conectar, ms);
     }
 
-    function recomecar() { tentativa = 0; acabou = false; recado('Entrando na sala…'); conectar(); }
+    function recomecar() { tentativa = 0; acabou = false; recado('Entrando no palácio…'); conectar(); }
 
     function conectar() {
       limpar();
