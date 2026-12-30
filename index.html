@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2b0a16">
+<title>Telão</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b0a16'/%3E%3Crect x='5' y='8' width='22' height='14' rx='2' fill='%23ffd9a0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b0a16;--deep:#1a050d;--line:#6b2a3f;--ink:#fff1e2;--soft:#e2b9b4;--light:#ffd9a0;--red:#e8364f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:clip}
+h1,h2,p{margin:0}
+button{font:inherit;font-weight:650;color:inherit;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer}
+button:hover{border-color:var(--soft)}
+button.main{background:var(--light);border-color:var(--light);color:#2b0a16}
+button.main:hover{background:#ffe6c0}
+button.stop{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Quem transmite */
+#host{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;margin-bottom:16px}
+.top h1{font-size:30px;font-weight:800;font-stretch:125%;line-height:1}
+#plateia{font-weight:600;color:var(--light);text-align:right}
+.palco{position:relative;aspect-ratio:16/9;min-height:300px;max-height:66vh;width:100%;border-radius:14px;overflow:hidden;background:var(--deep);display:grid;place-items:center;box-shadow:0 0 120px -20px #ffd9a040}
+.palco::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 85% at 50% 0,#ffd9a03d,transparent 70%),repeating-linear-gradient(90deg,#4a1024 0 14px,#5d1830 22px,#3a0c1c 38px,#4a1024 46px)}
+.palco.ao-vivo::before{display:none}
+.palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.convite{position:relative;text-align:center;padding:24px;max-width:560px}
+.convite h2{font-size:clamp(30px,5.4vw,50px);line-height:1.05;font-weight:800;font-stretch:115%;text-wrap:balance}
+.convite p{margin:14px 0 24px}
+.convite button{font-size:18px;min-height:56px;padding:0 28px}
+.aviso{margin-top:16px;padding:14px 16px;border-radius:10px;background:#5d1830;border:1px solid var(--line)}
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-top:16px}
+.link input{font:inherit;font-size:16px;width:100%;height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink);text-overflow:ellipsis}
+.ajustes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:10px;font-weight:650}
+.opcoes{display:flex;gap:8px}
+.opcoes label{position:relative;flex:1;display:grid;place-items:center;text-align:center;min-height:48px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);cursor:pointer;line-height:1.2}
+.opcoes input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opcoes label:has(:checked){background:var(--ink);border-color:var(--ink);color:#2b0a16;font-weight:650}
+.opcoes label:has(:focus-visible){outline:3px solid var(--light);outline-offset:3px}
+.dica{margin-top:10px;font-size:15px;color:var(--soft)}
+@media(max-width:640px){.ajustes{grid-template-columns:minmax(0,1fr)}.link{grid-template-columns:1fr 1fr}.link input{grid-column:1/-1}}
+
+/* Quem assiste */
+#sala{position:fixed;inset:0;background:#000}
+#sala video{width:100%;height:100%;object-fit:contain;display:block}
+#recado{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:var(--bg)}
+#recado h2{font-size:clamp(28px,5vw,42px);line-height:1.08;font-weight:800;font-stretch:115%;text-wrap:balance}
+#recado p{max-width:46ch;color:var(--soft)}
+#recado button{margin-top:8px}
+.barra{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:40px 16px max(20px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000c);transition:opacity .25s}
+.barra button{background:#1a050dd9}
+.barra button.main{background:var(--light)}
+#sala.quieto{cursor:none}
+#sala.quieto .barra:not(:focus-within){opacity:0}
+</style>
+</head>
+<body>
+
+<main id="host" hidden>
+  <div class="top">
+    <h1>Telão</h1>
+    <p id="plateia" role="status" hidden></p>
+  </div>
+
+  <div class="palco" id="palco">
+    <video id="previa" muted autoplay playsinline hidden></video>
+    <div class="convite" id="convite">
+      <h2>Sua tela, com os amigos na plateia</h2>
+      <p>Escolha o que mostrar e mande o link. Quem recebe só precisa abrir.</p>
+      <button class="main" id="iniciar">Transmitir minha tela</button>
+    </div>
+  </div>
+
+  <div class="link" id="linha" hidden>
+    <input id="link" readonly aria-label="Link da sala">
+    <button class="main" id="copiar">Copiar link</button>
+    <button class="stop" id="parar">Parar</button>
+  </div>
+  <p class="aviso" id="aviso" role="alert" hidden></p>
+
+  <div class="ajustes">
+    <fieldset>
+      <legend>O que vai passar</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="modo" value="motion" checked>Jogo ou vídeo</label>
+        <label><input type="radio" name="modo" value="detail">Texto ou código</label>
+      </div>
+      <p class="dica" id="dicaModo"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Qualidade</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="mbps" value="2">Leve</label>
+        <label><input type="radio" name="mbps" value="4" checked>Boa</label>
+        <label><input type="radio" name="mbps" value="8">Alta</label>
+      </div>
+      <p class="dica" id="dicaMbps"></p>
+    </fieldset>
+  </div>
+</main>
+
+<main id="sala" hidden>
+  <video id="tela" muted autoplay playsinline></video>
+  <div class="barra" id="barra" hidden>
+    <button class="main" id="som">Ativar som</button>
+    <button id="cheia">Tela cheia</button>
+  </div>
+  <div id="recado" role="status">
+    <h2 id="rTitulo">Entrando na sala…</h2>
+    <p id="rTexto"></p>
+    <button class="main" id="rBotao" hidden></button>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
+<script>
+{
+  // Opcional: seus próprios servidores STUN/TURN. Vazio = usa os padrões do PeerJS.
+  // Ex.: [{ urls: 'turn:meu.servidor:3478', username: 'u', credential: 's' }]
+  const ICE_SERVERS = [];
+  const PEER_OPTIONS = {};
+  if (ICE_SERVERS.length) PEER_OPTIONS.config = { iceServers: ICE_SERVERS };
+
+  const $ = id => document.getElementById(id);
+  const sala = new URLSearchParams(location.search).get('sala');
+
+  if (sala) assistir(sala); else transmitir();
+
+  /* ---------- Quem transmite ---------- */
+  function transmitir() {
+    $('host').hidden = false;
+    const plateia = new Map();      // id do peer -> { conn, call, visto }
+    let peer = null, stream = null, pulso = 0, religar = 0;
+
+    const escolha = nome => document.querySelector(`[name=${nome}]:checked`).value;
+    const avisar = txt => { $('aviso').textContent = txt || ''; $('aviso').hidden = !txt; };
+
+    function atualizar() {
+      const n = plateia.size, mbps = +escolha('mbps');
+      $('plateia').textContent = n ? `${n} assistindo` : 'Ninguém na sala ainda';
+      $('dicaModo').textContent = escolha('modo') === 'motion'
+        ? 'Prioriza o movimento fluido.' : 'Prioriza a nitidez das letras.';
+      $('dicaMbps').textContent = n
+        ? `Até ${n * mbps} Mbps do seu upload agora (${mbps} por pessoa).`
+        : `Até ${mbps} Mbps do seu upload por pessoa.`;
+    }
+
+    // Aplica modo e qualidade em quem já está assistindo, sem reconectar.
+    function ajustar(call) {
+      const pc = call && call.peerConnection;
+      if (!pc) return;
+      for (const s of pc.getSenders()) {
+        if (!s.track) continue;
+        const p = s.getParameters();
+        if (!p.encodings || !p.encodings.length) continue;
+        if (s.track.kind === 'video') {
+          p.encodings[0].maxBitrate = +escolha('mbps') * 1e6;
+          p.degradationPreference = escolha('modo') === 'motion' ? 'maintain-framerate' : 'maintain-resolution';
+        } else p.encodings[0].maxBitrate = 128000;
+        s.setParameters(p).catch(() => {});
+      }
+    }
+
+    const soltar = s => s.getTracks().forEach(t => t.stop());
+
+    // Depois de uma queda de internet o navegador pode deixar a imagem pequena para sempre.
+    // Se ela continua reduzida, reaplica o modo, o que faz o vídeo voltar ao tamanho cheio.
+    async function vigiar(v) {
+      const pc = v.call.peerConnection, cheia = $('previa').videoWidth;
+      if (!pc || !cheia) return;
+      let largura = 0, cpu = false;
+      (await pc.getStats()).forEach(r => {
+        if (r.type === 'outbound-rtp' && r.kind === 'video') {
+          largura = r.frameWidth || 0;
+          cpu = r.qualityLimitationReason === 'cpu';
+        }
+      });
+      if (!largura || cpu) return;
+      if (largura >= cheia * .6) { v.baixo = 0; v.folga = Math.max(2, v.folga - .1); return; }
+      if (++v.baixo < v.folga) return;
+      v.baixo = 0;
+      v.folga = Math.min(12, v.folga * 2);      // se não adiantar, insiste cada vez menos
+      const t = v.copia.getVideoTracks()[0], modo = escolha('modo');
+      t.contentHint = modo === 'motion' ? 'detail' : 'motion';
+      setTimeout(() => { t.contentHint = escolha('modo'); }, 300);
+    }
+
+    function sair(id, conn) {
+      const v = plateia.get(id);
+      if (!v || (conn && v.conn !== conn)) return;
+      plateia.delete(id);
+      soltar(v.copia);
+      try { v.call && v.call.close(); } catch {}
+      try { v.conn.close(); } catch {}
+      atualizar();
+    }
+
+    function entrar(conn) {
+      conn.on('open', () => {
+        if (!stream) return conn.close();
+        // Cada pessoa recebe uma cópia da captura: internet ruim de um não piora a imagem dos outros.
+        const copia = stream.clone();
+        copia.getVideoTracks()[0].contentHint = escolha('modo');
+        const call = peer.call(conn.peer, copia);
+        if (!call) { soltar(copia); return conn.close(); }
+        const pc = call.peerConnection;
+        const original = pc.setRemoteDescription.bind(pc);
+        pc.setRemoteDescription = d => original(preparar(d));
+        pc.addEventListener('connectionstatechange', () => {
+          if (pc.connectionState === 'connected') ajustar(call);
+          if (pc.connectionState === 'failed') sair(conn.peer, conn);
+        });
+        call.on('error', () => sair(conn.peer, conn));
+        plateia.set(conn.peer, { conn, call, copia, visto: Date.now(), baixo: 0, folga: 2 });
+        atualizar();
+      });
+      conn.on('data', () => { const v = plateia.get(conn.peer); if (v) v.visto = Date.now(); });
+      conn.on('close', () => sair(conn.peer, conn));
+      conn.on('error', () => sair(conn.peer, conn));
+    }
+
+    // Ajusta a resposta de quem assiste antes de aplicá-la aqui:
+    // - estéreo, porque por padrão o navegador manda o áudio em mono;
+    // - banda inicial maior, porque o padrão (~300 kbps) encolhe a imagem e ela pode não voltar ao tamanho normal.
+    function preparar(d) {
+      if (!d || !d.sdp) return d;
+      const inicio = Math.min(3000, escolha('mbps') * 650);
+      const linhas = d.sdp.split('\r\n'), saida = [];
+      for (const l of linhas) {
+        const m = l.match(/^a=rtpmap:(\d+) (opus|VP8|VP9|H264|AV1)\//i);
+        const f = l.match(/^a=fmtp:(\d+) /);
+        const codec = f && (d.sdp.match(new RegExp(`a=rtpmap:${f[1]} (\\w+)/`)) || [])[1];
+        if (m) {
+          saida.push(l);
+          const extra = m[2].toLowerCase() === 'opus' ? 'stereo=1' : `x-google-start-bitrate=${inicio}`;
+          if (!d.sdp.includes(`a=fmtp:${m[1]} `)) saida.push(`a=fmtp:${m[1]} ${extra}`);
+        } else if (codec && /^opus$/i.test(codec)) saida.push(/[; ]stereo=/.test(l) ? l : l + ';stereo=1');
+        else if (codec && /^(VP8|VP9|H264|AV1)$/i.test(codec)) saida.push(`${l};x-google-start-bitrate=${inicio}`);
+        else saida.push(l);
+      }
+      return { type: d.type, sdp: saida.join('\r\n') };
+    }
+
+    async function iniciar() {
+      avisar('');
+      if (!window.Peer) return avisar('Não consegui carregar a página inteira. Verifique a internet e recarregue.');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia)
+        return avisar('Este navegador não consegue transmitir a tela. Use Chrome, Edge ou Firefox no computador. No celular dá para assistir.');
+      $('iniciar').disabled = true;
+      try {
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+          systemAudio: 'include', surfaceSwitching: 'include', selfBrowserSurface: 'exclude'
+        });
+      } catch (e) {
+        $('iniciar').disabled = false;
+        return avisar(e.name === 'NotAllowedError'
+          ? 'A captura foi cancelada ou bloqueada. Clique de novo e escolha uma tela. No Mac, libere a gravação de tela para o navegador nos Ajustes do Sistema.'
+          : 'Não consegui capturar a tela. Tente escolher outra janela ou reiniciar o navegador.');
+      }
+      const video = stream.getVideoTracks()[0];
+      video.contentHint = escolha('modo');
+      video.addEventListener('ended', () => parar());
+      $('previa').srcObject = stream;
+      $('previa').hidden = false;
+      $('convite').hidden = true;
+      $('palco').classList.add('ao-vivo');
+      $('plateia').hidden = false;
+      $('plateia').textContent = 'Abrindo a sala…';
+      if (!stream.getAudioTracks().length)
+        avisar('Transmitindo sem som. Para ter áudio, pare e comece de novo marcando a opção de compartilhar áudio na janela de captura.');
+      abrirSala();
+    }
+
+    function abrirSala() {
+      const p = peer = new Peer(crypto.randomUUID(), PEER_OPTIONS);
+      p.on('open', id => {
+        religar = 0;
+        $('link').value = `${location.origin}${location.pathname}?sala=${id}`;
+        $('linha').hidden = false;
+        atualizar();
+        clearInterval(pulso);
+        pulso = setInterval(() => {
+          for (const [id, v] of plateia) {
+            if (Date.now() - v.visto > 25000) sair(id);
+            else { try { v.conn.send('oi'); } catch {} vigiar(v).catch(() => {}); }
+          }
+        }, 5000);
+      });
+      p.on('connection', entrar);
+      // Perdeu só o servidor que apresenta os navegadores: quem assiste continua, e a sala tenta voltar.
+      p.on('disconnected', () => {
+        if (p !== peer || p.destroyed) return;
+        setTimeout(() => { if (p === peer && !p.destroyed && p.disconnected) p.reconnect(); },
+          Math.min(30000, 1000 * 2 ** religar++));
+      });
+      p.on('error', e => {
+        if (p !== peer || e.type === 'peer-unavailable' || e.type === 'webrtc') return;
+        if (p.destroyed || !$('link').value) {
+          parar();
+          avisar(e.type === 'browser-incompatible'
+            ? 'Este navegador não tem suporte a WebRTC. Use Chrome, Edge ou Firefox atualizado.'
+            : 'Não consegui abrir a sala. Verifique a internet e tente de novo.');
+        }
+      });
+    }
+
+    function parar() {
+      if (!stream) return;
+      stream.getTracks().forEach(t => t.stop());
+      stream = null;
+      clearInterval(pulso);
+      for (const v of plateia.values()) { soltar(v.copia); try { v.conn.send('fim'); } catch {} }
+      plateia.clear();
+      const velho = peer; peer = null;
+      setTimeout(() => velho && velho.destroy(), 500);   // dá tempo do "fim" chegar
+      $('previa').srcObject = null;
+      $('previa').hidden = $('linha').hidden = $('plateia').hidden = true;
+      $('convite').hidden = false;
+      $('palco').classList.remove('ao-vivo');
+      $('link').value = '';
+      $('iniciar').disabled = false;
+      avisar('');
+      atualizar();
+    }
+
+    $('iniciar').onclick = iniciar;
+    $('parar').onclick = parar;
+    $('link').onfocus = e => e.target.select();
+    $('copiar').onclick = async () => {
+      try { await navigator.clipboard.writeText($('link').value); }
+      catch { $('link').select(); document.execCommand('copy'); }
+      $('copiar').textContent = 'Copiado';
+      setTimeout(() => $('copiar').textContent = 'Copiar link', 1800);
+    };
+    document.querySelectorAll('[name=modo],[name=mbps]').forEach(i => i.onchange = () => {
+      if (stream) stream.getVideoTracks()[0].contentHint = escolha('modo');
+      for (const v of plateia.values()) {
+        v.copia.getVideoTracks()[0].contentHint = escolha('modo');
+        ajustar(v.call);
+      }
+      atualizar();
+    });
+    addEventListener('beforeunload', e => { if (stream) e.preventDefault(); });
+    addEventListener('pagehide', () => {
+      for (const v of plateia.values()) try { v.conn.send('fim'); } catch {}
+      if (peer) peer.destroy();
+    });
+    atualizar();
+  }
+
+  /* ---------- Quem assiste ---------- */
+  function assistir(id) {
+    $('sala').hidden = false;
+    const tela = $('tela'), ESPERAS = [1000, 2000, 4000, 8000, 15000];
+    let peer = null, tentativa = 0, jaViu = false, acabou = false, prazo = 0, queda = 0, espera = 0;
+
+    function recado(titulo, texto = '', botao = '', acao = null) {
+      $('recado').hidden = !titulo;
+      $('barra').hidden = !!titulo;
+      if (!titulo) return;
+      $('rTitulo').textContent = titulo;
+      $('rTexto').textContent = texto;
+      $('rBotao').hidden = !botao;
+      $('rBotao').textContent = botao;
+      $('rBotao').onclick = acao;
+    }
+
+    function limpar() {
+      clearTimeout(prazo); clearTimeout(queda); clearTimeout(espera);
+      const velho = peer; peer = null;
+      if (velho) velho.destroy();
+    }
+
+    function fim() {
+      acabou = true;
+      limpar();
+      tela.srcObject = null;
+      recado('A transmissão acabou', 'Quem estava transmitindo encerrou a sala.');
+    }
+
+    function falhou(motivo) {
+      if (acabou) return;
+      limpar();
+      if (motivo === 'sala' && !jaViu)
+        return recado('Esta sala não está aberta', 'A transmissão pode ter acabado, ou o link veio incompleto. Peça o link de novo.', 'Tentar de novo', recomecar);
+      if (tentativa >= ESPERAS.length)
+        return motivo === 'sala'
+          ? recado('A transmissão caiu', 'Quem estava transmitindo saiu da sala.', 'Tentar de novo', recomecar)
+          : recado('Não deu para conectar', 'Sua rede pode estar bloqueando a conexão. Troque entre Wi-Fi e dados móveis e tente de novo.', 'Tentar de novo', recomecar);
+      const ms = ESPERAS[tentativa++];
+      recado(jaViu ? 'Reconectando…' : 'Entrando na sala…', `Tentativa ${tentativa} de ${ESPERAS.length}`);
+      espera = setTimeout(conectar, ms);
+    }
+
+    function recomecar() { tentativa = 0; acabou = false; recado('Entrando na sala…'); conectar(); }
+
+    function conectar() {
+      limpar();
+      if (!window.Peer) return recado('A página não carregou inteira', 'Verifique a internet e recarregue.', 'Recarregar', () => location.reload());
+      const p = peer = new Peer(PEER_OPTIONS);
+      const atual = f => (...a) => { if (p === peer) f(...a); };   // ignora eventos de conexões antigas
+      prazo = setTimeout(atual(() => falhou('rede')), 20000);
+
+      p.on('open', atual(() => {
+        const conn = p.connect(id, { reliable: true });
+        conn.on('data', atual(m => { if (m === 'fim') fim(); else try { conn.send('oi'); } catch {} }));
+        conn.on('close', atual(() => falhou('rede')));
+      }));
+      p.on('call', atual(call => {
+        if (call.peer !== id) return call.close();
+        call.answer();                         // responde sem mandar câmera nem microfone
+        const pc = call.peerConnection;
+        pc.addEventListener('connectionstatechange', atual(() => {
+          clearTimeout(queda);
+          if (pc.connectionState === 'failed') falhou('rede');
+          if (pc.connectionState === 'disconnected') queda = setTimeout(atual(() => falhou('rede')), 8000);
+        }));
+        call.on('stream', atual(s => mostrar(s)));
+      }));
+      p.on('error', atual(e => {
+        if (e.type === 'browser-incompatible') {
+          acabou = true;
+          return recado('Navegador sem suporte', 'Abra o link no Chrome, Edge, Firefox ou Safari atualizado.');
+        }
+        if (e.type === 'peer-unavailable') return falhou('sala');
+        if (!tela.srcObject || p.destroyed) falhou('rede');
+      }));
+    }
+
+    function mostrar(s) {
+      if (tela.srcObject !== s) tela.srcObject = s;
+      const botoes = () => {
+        $('som').hidden = !s.getAudioTracks().length;
+        $('som').textContent = tela.muted ? 'Ativar som' : 'Tirar som';
+        $('som').classList.toggle('main', tela.muted);
+      };
+      botoes();
+      tela.play().then(botoes).catch(e => {
+        if (e.name === 'NotAllowedError')
+          recado('Tudo pronto', 'Seu navegador pede um toque para começar.', 'Assistir', () => { recado(''); tela.play(); });
+      });
+      tela.onplaying = () => {
+        clearTimeout(prazo);
+        jaViu = true; tentativa = 0;
+        recado('');
+        acordar();
+      };
+    }
+
+    $('som').onclick = () => {
+      tela.muted = !tela.muted;
+      tela.play().catch(() => {});
+      $('som').textContent = tela.muted ? 'Ativar som' : 'Tirar som';
+      $('som').classList.toggle('main', tela.muted);
+    };
+    $('cheia').onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if ($('sala').requestFullscreen) $('sala').requestFullscreen().catch(() => {});
+      else if (tela.webkitEnterFullscreen) tela.webkitEnterFullscreen();   // iPhone
+    };
+    document.addEventListener('fullscreenchange', () =>
+      $('cheia').textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia');
+
+    // Esconde os botões quando ninguém mexe; o convite para ativar o som fica visível.
+    let sono = 0;
+    function acordar() {
+      $('sala').classList.remove('quieto');
+      clearTimeout(sono);
+      sono = setTimeout(() => {
+        const pedeSom = tela.muted && !$('som').hidden;
+        if ($('recado').hidden && !pedeSom) $('sala').classList.add('quieto');
+      }, 3000);
+    }
+    ['pointermove', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, acordar));
+    addEventListener('pagehide', () => { if (peer) peer.destroy(); });
+    addEventListener('pageshow', e => { if (e.persisted && !acabou) recomecar(); });
+
+    conectar();
+  }
+}
+</script>
+</body>
+</html>
